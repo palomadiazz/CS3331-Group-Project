@@ -33,6 +33,7 @@ public class AdminInterface extends Interface {
                     displayUsers();
                     break;
                 case 2:
+                    searchUsersHandler();
                     break;
                 case 3:
                     break;
@@ -55,6 +56,9 @@ public class AdminInterface extends Interface {
                     System.out.println("Thank you for choosing Miner Car Dealership!");
                     return;
             }
+
+            saveUsers();
+            saveCars();
         }
     }
 
@@ -63,4 +67,78 @@ public class AdminInterface extends Interface {
             if (u != null) u.displayProfile();
                     }
     }
+
+    public void searchUsersHandler(){
+        String criterion;
+        
+        System.out.print("Enter search criteria: ");
+        criterion = inputReader.next();
+
+        try{
+            int idCriterion;
+            User result;
+            idCriterion = Integer.parseInt(criterion.trim());
+
+            result = searchUserById(idCriterion);
+
+            if (result==null){
+                System.out.println("User not found.");
+            }else{
+                result.displayProfile();
+            }
+
+        }catch(NumberFormatException e){
+            if (!searchUserByString(criterion)){
+                System.out.println("User not found.");
+            }
+        }
+
+    }
+
+    public User searchUserById(int idCriterion){
+        for (User u : userDataArray) {
+            if (u.id == idCriterion) {
+                return u;
+            }
+        }
+        return null;
+    }
+
+    public boolean searchUserByString(String criterion){
+        boolean found = false;
+
+        for (User u : userDataArray) {
+            if (u.username.contains(criterion) || u.firstName.contains(criterion) || u.lastName.contains(criterion)) {
+                u.displayProfile();
+                found = true;
+            }                           
+        }
+        return found;
+    }
+    
+    public void addUser(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
+        User[] newArray = new User[userDataArray.length + 1];
+        newArray[this.userDataArray.length] = new Customer(this.userDataArray.length+1, username, lastName, username, password, moneyAvailable, 0, membership);
+        this.userDataArray = newArray;
+        saveUsers();
+    }
+
+    public void addUserHandler(){}
+
+    public void updateUser(){}
+
+    public void deleteUser(){}
+
+    public void addCar(){}
+
+    public void addCarHandler(){}
+
+    public void updateCar(){}
+
+    public void deleteCar(){}
+
+    public void getRevenue(){}
+
+
+
 }
