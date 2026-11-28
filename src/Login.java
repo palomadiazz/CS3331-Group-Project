@@ -202,9 +202,6 @@ public void actionLogin() {
         } catch (IOException e) {
             System.out.println("Failed to save users: " + e.getMessage());
         }
-
-        public static void main(String[] args){
-        }
     }
     
 }
