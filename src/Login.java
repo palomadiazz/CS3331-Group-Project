@@ -6,10 +6,12 @@ import java.util.Scanner;
 public class Login {
     private Scanner inputReader;
     private User[] userDataArray;
+    private Car[] carDataArray;
 
-    public Login(Scanner inputReader, User[] userDataArray){
+    public Login(Scanner inputReader, User[] userDataArray, Car[] carDataArray){
         this.inputReader = inputReader;
         this.userDataArray = userDataArray;
+        this.carDataArray = carDataArray;
     }
     
     public void supermenu(){
