@@ -1,5 +1,6 @@
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.File;
 import java.util.Scanner;
 
 public class Login {
@@ -38,24 +39,39 @@ public class Login {
         }
     };
 
-    public User actionLogin(){
-        String username;
-        String password;
-        User found = null;
+  
+public void actionLogin() {
+    System.out.print("Username: ");
+    String username = inputReader.nextLine();
+    System.out.print("Password: ");
+    String password = inputReader.nextLine();
 
-        System.out.print("Username: ");
-        username = inputReader.nextLine();
-        System.out.print("Password: ");
-        password = inputReader.nextLine();
-        
-        for (User u : userDataArray) {
-            if (u != null && u.getUsername().equals(username) && u.checkPassword(password)) {
-                found = u;
-            }
+    User found = null;
+    for (User u : userDataArray) {
+        if (u != null && u.getUsername().equals(username) && u.checkPassword(password)) {
+            found = u;
+            break;
         }
+    }
 
-        return found;
-    };
+    if (found == null) {
+        System.out.println("Invalid username or password.");
+        return;
+    }
+    if (found instanceof Customer) {
+        CustomerInterface ci = new CustomerInterface(
+            inputReader, userDataArray, carDataArray, (Customer) found, 
+            new File("user_data.csv"), new File("car_data.csv")
+        );
+        ci.supermenu();
+    } else if (found instanceof Admin) {
+        AdminInterface ai = new AdminInterface(
+            inputReader, userDataArray, carDataArray, (Admin) found,
+            new File("user_data.csv"), new File("car_data.csv")
+        );
+        ai.supermenu();
+    }
+}
 
     public void actionRegister(){
         String firstNameIn;
@@ -142,9 +158,16 @@ public class Login {
     
     public void addUser(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
         User[] newArray = new User[userDataArray.length + 1];
-        newArray[this.userDataArray.length] = new Customer(this.userDataArray.length+1, username, lastName, username, password, moneyAvailable, 0, membership);
-        this.userDataArray = newArray;
-        saveUsers();
+       newArray[this.userDataArray.length] = new Customer(
+    this.userDataArray.length + 1, 
+    firstName,          // was username before
+    lastName, 
+    username, 
+    password, 
+    moneyAvailable, 
+    0, 
+    membership;
+
     }
     
     public void saveUsers(){
