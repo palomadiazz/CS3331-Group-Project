@@ -115,13 +115,6 @@ public class AdminInterface extends Interface {
         }
         return found;
     }
-    
-    public void addUser(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
-        User[] newArray = new User[userDataArray.length + 1];
-        newArray[this.userDataArray.length] = new Customer(this.userDataArray.length+1, username, lastName, username, password, moneyAvailable, 0, membership);
-        this.userDataArray = newArray;
-        saveUsers();
-    }
 
     public void addUserHandler(){}
 
@@ -139,6 +132,33 @@ public class AdminInterface extends Interface {
 
     public void getRevenue(){}
 
+    public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
+            User[] newArray = new User[userDataArray.length + 1];
+            newArray[this.userDataArray.length] = new Customer(
+                this.userDataArray.length + 1, 
+                firstName,         
+                lastName, 
+                username, 
+                password, 
+                moneyAvailable, 
+                0, 
+                membership);
+            this.userDataArray = newArray;
+            saveUsers();
 
+        }
+
+    public void addAdmin(String firstName, String lastName, String username, String password){
+            User[] newArray = new User[userDataArray.length + 1];
+            newArray[this.userDataArray.length] = new Admin(
+                this.userDataArray.length + 1, 
+                firstName,         
+                lastName, 
+                username, 
+                password);
+            this.userDataArray = newArray;
+            saveUsers();
+
+        }
 
 }
