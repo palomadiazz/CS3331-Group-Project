@@ -94,7 +94,7 @@ public class Login {
 
         System.out.print("\nEnter your username: ");
         usernameIn = inputReader.nextLine();
-            while (HasDupeUsername(usernameIn)){
+            while (hasDupeUsername(usernameIn)){
                 System.out.print("\nThis username is taken!");
                 System.out.print("\nEnter your username: ");
                 usernameIn = inputReader.nextLine();
@@ -150,7 +150,7 @@ public class Login {
         }
     }
     
-    public boolean HasDupeUsername(String usernameIn){
+    public boolean hasDupeUsername(String usernameIn){
         for (User u : this.userDataArray) {
             if (u.username.equals(usernameIn)) {
                 return true;
