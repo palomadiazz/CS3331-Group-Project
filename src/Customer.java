@@ -45,6 +45,7 @@ public class Customer extends User{
         this.carsPurchased = carsPurchased;
     }
 
+    @Override
     public void displayProfile(){
         System.out.println("[][][] CUSTOMER PROFILE [][][]");
         System.out.println("ID: " + id);

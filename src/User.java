@@ -44,4 +44,12 @@ public class User extends Person{
         return this.password.equals(password);
     }
 
+    public void displayProfile(){
+        System.out.println("[][][] USER PROFILE [][][]");
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + firstName + " " + lastName);
+        System.out.println("Username: " + username);
+        System.out.println("Password: " + password);
+        System.out.println("User Type: User");
+    }
 }

@@ -3,9 +3,13 @@ public class Admin extends User{
         super(id, firstName, lastName, username, password);
     }
 
-    public String toString(){
-        return "ID: "+this.id+"\nUsername: "+this.username+"\nName: "+this.firstName+" "+this.lastName+"\n ";
+    @Override
+    public void displayProfile(){
+        System.out.println("[][][] ADMIN PROFILE [][][]");
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + firstName + " " + lastName);
+        System.out.println("Username: " + username);
+        System.out.println("Password: " + password);
+        System.out.println("User Type: Admin");
     }
-
-    // displayUsers(), searchUsers(string username/name), searchUsers(int id), updateUser(int id), deleteuser(which?), updateCar(int id), deleteCar(int id)
 }
