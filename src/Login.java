@@ -166,7 +166,7 @@ public void actionLogin() {
     password, 
     moneyAvailable, 
     0, 
-    membership;
+    membership);
 
     }
     
