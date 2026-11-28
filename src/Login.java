@@ -160,7 +160,7 @@ public void actionLogin() {
         User[] newArray = new User[userDataArray.length + 1];
        newArray[this.userDataArray.length] = new Customer(
     this.userDataArray.length + 1, 
-    firstName,          // was username before
+    firstName,         
     lastName, 
     username, 
     password, 
