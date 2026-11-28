@@ -151,8 +151,8 @@ public void actionLogin() {
     }
     
     public boolean HasDupeUsername(String usernameIn){
-        for (User userDataArray1 : this.userDataArray) {
-            if (userDataArray1.username.equals(usernameIn)) {
+        for (User u : this.userDataArray) {
+            if (u.username.equals(usernameIn)) {
                 return true;
             }
         }
@@ -161,15 +161,17 @@ public void actionLogin() {
     
     public void addUser(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
         User[] newArray = new User[userDataArray.length + 1];
-       newArray[this.userDataArray.length] = new Customer(
-    this.userDataArray.length + 1, 
-    firstName,         
-    lastName, 
-    username, 
-    password, 
-    moneyAvailable, 
-    0, 
-    membership);
+        newArray[this.userDataArray.length] = new Customer(
+            this.userDataArray.length + 1, 
+            firstName,         
+            lastName, 
+            username, 
+            password, 
+            moneyAvailable, 
+            0, 
+            membership);
+        this.userDataArray = newArray;
+        saveUsers();
 
     }
     
