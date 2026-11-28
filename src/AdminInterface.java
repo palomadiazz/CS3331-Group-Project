@@ -30,6 +30,7 @@ public class AdminInterface extends Interface {
         while (true) { 
             switch (optionHandler(menu, 11)) {
                 case 1:
+                    displayUsers();
                     break;
                 case 2:
                     break;
@@ -55,5 +56,11 @@ public class AdminInterface extends Interface {
                     return;
             }
         }
+    }
+
+    public void displayUsers(){
+        for (User u : userDataArray) {
+            if (u != null) u.displayProfile();
+                    }
     }
 }
