@@ -124,7 +124,7 @@ public class Login {
 
         addCustomer(firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableDouble, membershipBool);
 
-        System.out.println("New user "+usernameIn+" registered!");
+        System.out.println("New customer "+usernameIn+" registered!");
 
     };
 
