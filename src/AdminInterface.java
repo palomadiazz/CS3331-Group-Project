@@ -39,6 +39,7 @@ public class AdminInterface extends Interface {
                     addUserHandler();
                     break;
                 case 4:
+                    updateUserHandler();
                     break;
                 case 5:
                     break;
@@ -220,7 +221,70 @@ public class AdminInterface extends Interface {
 
     }
 
-    public void updateUser(){}
+    public void updateUserHandler(){
+        int idCriterion;
+        User result;
+
+        System.out.print("Enter the User ID you want to update: ");
+        try{
+            idCriterion = Integer.parseInt(inputReader.nextLine());
+        }catch(NumberFormatException e){
+            System.out.println("Input not recognized. Please try again!");
+            return;
+        }
+        result = searchUserById(idCriterion);
+
+        if (result == null){
+            System.out.println("User not found.");
+            return;
+        }
+
+        updateUser(result);
+    }
+
+    public void updateUser(User user){
+        String menu = 
+        """
+        UPDATE USER
+                                    
+        [1]  ---------------------- Update First Name
+        [2]  ---------------------- Update Last Name
+        [3]  ---------------------- Update Username
+        [4]  ---------------------- Update Password
+        [5]  ---------------------- Back
+        """;
+
+        while (true){
+            switch (optionHandler(menu, 5)) {
+                case 1:
+                    System.out.print("Enter new first name: ");
+                    user.setFirstName(inputReader.nextLine());
+                    break;
+                case 2:
+                    System.out.print("Enter new first name: ");
+                    user.setLastName(inputReader.nextLine());
+                    break;
+                case 3:
+                    String usernameIn;
+
+                    System.out.print("\nEnter new username: ");
+                    usernameIn = inputReader.nextLine();
+                    while (hasDupeUsername(usernameIn)){
+                        System.out.print("\nThis username is taken!");
+                        System.out.print("\nEnter new username: ");
+                        usernameIn = inputReader.nextLine();
+                    }
+                    break;
+                case 4:
+                    System.out.print("Enter new password: ");
+                    user.setPassword(inputReader.nextLine());
+                    break;
+                case 5:
+                    return;
+            }
+            System.err.println(user.getUsername()+" Updated!");
+        }
+    }
 
     public void deleteUser(){}
 
