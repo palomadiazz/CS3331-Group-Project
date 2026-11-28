@@ -43,38 +43,38 @@ public class Login {
     };
 
   
-public void actionLogin() {
-    System.out.print("Username: ");
-    String username = inputReader.nextLine();
-    System.out.print("Password: ");
-    String password = inputReader.nextLine();
+    public void actionLogin() {
+        System.out.print("Username: ");
+        String username = inputReader.nextLine();
+        System.out.print("Password: ");
+        String password = inputReader.nextLine();
 
-    User found = null;
-    for (User u : userDataArray) {
-        if (u != null && u.getUsername().equals(username) && u.checkPassword(password)) {
-            found = u;
-            break;
+        User found = null;
+        for (User u : userDataArray) {
+            if (u != null && u.getUsername().equals(username) && u.checkPassword(password)) {
+                found = u;
+                break;
+            }
+        }
+
+        if (found == null) {
+            System.out.println("Invalid username or password.");
+            return;
+        }
+        if (found instanceof Customer) {
+            CustomerInterface ci = new CustomerInterface(
+                inputReader, userDataArray, carDataArray, (Customer) found, 
+                new File("user_data.csv"), new File("car_data.csv")
+            );
+            ci.supermenu();
+        } else if (found instanceof Admin) {
+            AdminInterface ai = new AdminInterface(
+                inputReader, userDataArray, carDataArray, (Admin) found,
+                new File("user_data.csv"), new File("car_data.csv")
+            );
+            ai.supermenu();
         }
     }
-
-    if (found == null) {
-        System.out.println("Invalid username or password.");
-        return;
-    }
-    if (found instanceof Customer) {
-        CustomerInterface ci = new CustomerInterface(
-            inputReader, userDataArray, carDataArray, (Customer) found, 
-            new File("user_data.csv"), new File("car_data.csv")
-        );
-        ci.supermenu();
-    } else if (found instanceof Admin) {
-        AdminInterface ai = new AdminInterface(
-            inputReader, userDataArray, carDataArray, (Admin) found,
-            new File("user_data.csv"), new File("car_data.csv")
-        );
-        ai.supermenu();
-    }
-}
 
     public void actionRegister(){
         String firstNameIn;
@@ -122,7 +122,7 @@ public void actionLogin() {
 
         membershipBool = membershipIn.equals("TRUE");
 
-        addUser(firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableDouble, membershipBool);
+        addCustomer(firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableDouble, membershipBool);
 
         System.out.println("New user "+usernameIn+" registered!");
 
@@ -159,7 +159,7 @@ public void actionLogin() {
         return false;
     }
     
-    public void addUser(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
+    public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
         User[] newArray = new User[userDataArray.length + 1];
         newArray[this.userDataArray.length] = new Customer(
             this.userDataArray.length + 1, 
