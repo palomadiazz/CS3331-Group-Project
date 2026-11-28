@@ -3,6 +3,9 @@ import java.io.IOException;
 import java.io.File;
 import java.util.Scanner;
 
+public static void main(Strings[] args){
+    
+
 public class Login {
     private Scanner inputReader;
     private User[] userDataArray;
@@ -202,6 +205,7 @@ public void actionLogin() {
         } catch (IOException e) {
             System.out.println("Failed to save users: " + e.getMessage());
         }
+    }
     }
     
 }
