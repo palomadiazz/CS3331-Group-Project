@@ -2,8 +2,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.File;
 import java.util.Scanner;
-
-public static void main(Strings[] args){
     
 
 public class Login {
@@ -192,7 +190,7 @@ public void actionLogin() {
                                 c.getUsername() + "," +
                                 c.getPassword() + "," +
                                 "Customer\n");
-                } else { // Admin
+                } else { 
                     writer.write(u.getId() + "," +
                                 u.getFirstName() + "," +
                                 u.getLastName() + "," +
@@ -206,6 +204,4 @@ public void actionLogin() {
             System.out.println("Failed to save users: " + e.getMessage());
         }
     }
-    }
     
-}
