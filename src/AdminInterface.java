@@ -36,6 +36,7 @@ public class AdminInterface extends Interface {
                     searchUsersHandler();
                     break;
                 case 3:
+                    addUserHandler();
                     break;
                 case 4:
                     break;
@@ -116,7 +117,108 @@ public class AdminInterface extends Interface {
         return found;
     }
 
-    public void addUserHandler(){}
+    public void addUserHandler(){
+        String menu =
+        """
+        ADD USER
+            [1] ---------------------- New Customer
+            [2] ---------------------- New Admin
+            [3] ---------------------- Back
+
+        """;
+
+        switch (optionHandler(menu, 3)) {
+            case 1:
+                addCustomerHandler();
+                break;
+            case 2:
+                addAdminHandler();
+                break;
+            case 3:
+                break; //returns
+        }
+    }
+
+    public void addCustomerHandler(){
+        String firstNameIn;
+        String lastNameIn;
+        String usernameIn;
+        String passwordIn;
+        String moneyAvailableIn;
+        String membershipIn;
+        Double moneyAvailableDouble;
+        boolean membershipBool;
+        
+        System.out.print("\nEnter customer first name: ");
+        firstNameIn = inputReader.nextLine();
+
+        System.out.print("\nEnter customer last name: ");
+        lastNameIn = inputReader.nextLine();
+
+        System.out.print("\nEnter customer username: ");
+        usernameIn = inputReader.nextLine();
+            while (hasDupeUsername(usernameIn)){
+                System.out.print("\nThis username is taken!");
+                System.out.print("\nEnter customer username: ");
+                usernameIn = inputReader.nextLine();
+        }
+
+        System.out.print("\nEnter customer password: ");
+        passwordIn = inputReader.nextLine();
+
+        System.out.print("\nEter customer budget: ");
+        moneyAvailableIn = inputReader.nextLine();
+        try {
+            moneyAvailableDouble = Double.valueOf(moneyAvailableIn);
+        } catch (NumberFormatException e) {
+            System.out.println("\nInput not recognized. Please try again!");
+            return;
+        }
+
+        System.out.print("\nEnter customer membership status: (TRUE/FALSE) ");
+        membershipIn = inputReader.nextLine().toUpperCase();
+        while (!(membershipIn.equals("TRUE") || membershipIn.equals("FALSE"))) {
+            System.out.println("Please enter TRUE or FALSE!");
+            System.out.print("\nEnter customer membership status: (TRUE/FALSE) ");
+            membershipIn = inputReader.nextLine().toUpperCase();
+        }
+
+        membershipBool = membershipIn.equals("TRUE");
+
+        addCustomer(firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableDouble, membershipBool);
+
+        System.out.println("New customer "+usernameIn+" registered!");
+    }
+
+    public void addAdminHandler(){
+        String firstNameIn;
+        String lastNameIn;
+        String usernameIn;
+        String passwordIn;
+
+        System.out.print("\nEnter admin first name: ");
+        firstNameIn = inputReader.nextLine();
+
+        System.out.print("\nEnter admin last name: ");
+        lastNameIn = inputReader.nextLine();
+
+        System.out.print("\nEnter admin username: ");
+        usernameIn = inputReader.nextLine();
+            while (hasDupeUsername(usernameIn)){
+                System.out.print("\nThis username is taken!");
+                System.out.print("\nEnter admin username: ");
+                usernameIn = inputReader.nextLine();
+        }
+
+        System.out.print("\nEnter admin password: ");
+        passwordIn = inputReader.nextLine();
+
+        addAdmin(firstNameIn, lastNameIn, usernameIn, passwordIn);
+
+        System.out.println("New admin "+usernameIn+" registered!");
+
+
+    }
 
     public void updateUser(){}
 
