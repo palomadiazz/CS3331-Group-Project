@@ -1,6 +1,6 @@
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.File;
 import java.util.Scanner;
     
 
@@ -204,3 +204,4 @@ public void actionLogin() {
             System.out.println("Failed to save users: " + e.getMessage());
         }
     } 
+}
