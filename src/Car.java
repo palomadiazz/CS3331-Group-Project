@@ -1,4 +1,4 @@
-public abstract class Car{
+public abstract class Car implements CarType{
     protected int id;
     protected String model;
     protected String condition;
