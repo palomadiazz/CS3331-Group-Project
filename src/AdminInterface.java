@@ -42,7 +42,7 @@ public class AdminInterface extends Interface {
                     break;
                 case 4:
                     tempUser = modifyUserHandler();
-                    if (tempUser != null) updateUser(tempUser);
+                    if (tempUser != null) update(tempUser);
                     break;
                 case 5:
                     tempUser = modifyUserHandler();
@@ -54,6 +54,8 @@ public class AdminInterface extends Interface {
                 case 7:
                     break;
                 case 8:
+                    tempCar = modifyCarHandler();
+                    if (tempCar != null) update(tempCar);
                     break;
                 case 9:
                     tempCar = modifyCarHandler();
@@ -279,7 +281,7 @@ public class AdminInterface extends Interface {
         return result;
     }
 
-    public void updateUser(User user){
+    public void update(User user){
         String menu = 
         """
         UPDATE USER
@@ -292,6 +294,7 @@ public class AdminInterface extends Interface {
         """;
 
         while (true){
+            user.displayProfile();
             switch (optionHandler(menu, 5)) {
                 case 1:
                     System.out.print("Enter new first name: ");
@@ -319,9 +322,51 @@ public class AdminInterface extends Interface {
                 case 5:
                     return;
             }
-            System.err.println(user.getUsername()+" Updated!");
+            System.out.println(user.getUsername()+" Updated!");
         }
     }
+    
+    public void update(Car car){
+            double tempPrice;
+            int tempAvailable;
+            String menu = 
+            """
+            UPDATE CAR
+
+            [1]  ---------------------- Update Price
+            [2]  ---------------------- Update Cars Available
+            [3]  ---------------------- Back
+            """;
+
+            while (true){
+                car.displayCar();
+                switch (optionHandler(menu, 3)) {
+                    case 1:
+                        System.out.print("Enter new price: ");
+                        try {
+                            tempPrice=Double.parseDouble(inputReader.next());
+                            car.setPrice(tempPrice);
+                            System.out.println(car.getModel()+" Updated!");
+                        } catch (NumberFormatException e) {
+                            System.out.println("Input not recognized. Please try again!");
+                        }  
+                        break;
+                    case 2:
+                        System.out.print("Enter new availability: ");
+                        try {
+                            tempAvailable=Integer.parseInt(inputReader.next());
+                            car.setCarsAvailable(tempAvailable);
+                            System.out.println(car.getModel()+" Updated!");
+                        } catch (NumberFormatException e) {
+                            System.out.println("Input not recognized. Please try again!");
+                        }
+                        break;
+                    case 3:
+                        return;
+                }
+                
+            }
+        }
 
     public void deletionHandler(User user){
         System.out.println("Confirm deletion of user "+user.getUsername()+"?");
@@ -379,11 +424,7 @@ public class AdminInterface extends Interface {
         }
     }
 
-    public void addCar(){}
-
     public void addCarHandler(){}
-
-    public void updateCar(){}
 
     public void getRevenue(){}
 
@@ -415,5 +456,6 @@ public class AdminInterface extends Interface {
             saveUsers();
 
         }
-
+    
+    public void addCar(){}
 }
