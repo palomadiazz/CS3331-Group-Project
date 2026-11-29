@@ -31,6 +31,7 @@ public class CustomerInterface extends Interface {
                     browseCars();
                     break;
                 case 3:
+                    purchaseCar();
                     break;
                 case 4:
                     break;
