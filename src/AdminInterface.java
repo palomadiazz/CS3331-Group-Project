@@ -430,6 +430,9 @@ public class AdminInterface extends Interface {
 
     public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
             User[] newArray = new User[userDataArray.length + 1];
+            
+            System.arraycopy(userDataArray, 0, newArray, 0, userDataArray.length);
+
             newArray[this.userDataArray.length] = new Customer(
                 this.userDataArray.length + 1, 
                 firstName,         
@@ -457,5 +460,27 @@ public class AdminInterface extends Interface {
 
         }
     
-    public void addCar(){}
+    public void addCar(String carType, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable){
+        Car[] newArray = new Car[carDataArray.length + 1];
+
+        System.arraycopy(carDataArray, 0, newArray, 0, carDataArray.length);
+
+        switch (carType) {
+            case "Hatchback":
+                newArray[this.carDataArray.length] = new Hatchback(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                break;
+            case "Pickup":
+                newArray[this.carDataArray.length] = new Pickup(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                break;
+            case "Sedan":
+                newArray[this.carDataArray.length] = new Sedan(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                break;
+            case "SUV":
+                newArray[this.carDataArray.length] = new SUV(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                break;
+        }
+
+        this.carDataArray = newArray;
+        saveCars();
+    }
 }
