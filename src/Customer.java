@@ -24,6 +24,11 @@ public class Customer extends User{
         this.carsPurchased = carsPurchased;
     }
 
+    @Override
+    public String getType(){
+        return "Customer";
+    }
+
     public double getMoneyAvailable(){
         return moneyAvailable;
     

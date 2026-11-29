@@ -20,6 +20,10 @@ public class User extends Person{
         this.password = password;
     }
 
+    public String getType(){
+        return "User";
+    }
+
     public int getId(){
         return id;
     }

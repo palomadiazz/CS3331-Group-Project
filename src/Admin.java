@@ -4,6 +4,11 @@ public class Admin extends User{
     }
 
     @Override
+    public String getType(){
+        return "Admin";
+    }
+
+    @Override
     public void displayProfile(){
         System.out.println("[][][] ADMIN PROFILE [][][]");
         System.out.println("ID: " + id);
