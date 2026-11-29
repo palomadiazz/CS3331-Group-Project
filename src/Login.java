@@ -29,6 +29,7 @@ public class Login {
                 case 1:
                     user = actionLogin();
                     if (user!=null) return user;
+                    break;
                 case 2:
                     System.out.println("Welcome, new user!");
                     actionRegister();
