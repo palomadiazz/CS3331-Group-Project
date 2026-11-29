@@ -9,6 +9,8 @@ public class AdminInterface extends Interface {
     
     @Override
     public void supermenu() {
+        User tempUser;
+        Car tempCar;
         String menu =
         """
             ===============================================
@@ -39,9 +41,12 @@ public class AdminInterface extends Interface {
                     addUserHandler();
                     break;
                 case 4:
-                    updateUserHandler();
+                    tempUser = modifyUserHandler();
+                    if (tempUser != null) updateUser(tempUser);
                     break;
                 case 5:
+                    tempUser = modifyUserHandler();
+                    if (tempUser != null) deletionHandler(tempUser);
                     break;
                 case 6:
                     displayCars();
@@ -51,6 +56,8 @@ public class AdminInterface extends Interface {
                 case 8:
                     break;
                 case 9:
+                    tempCar = modifyCarHandler();
+                    if (tempCar != null) deletionHandler(tempCar);
                     break;
                 case 10:
                     break;
@@ -104,6 +111,15 @@ public class AdminInterface extends Interface {
             }
         }
         return null;
+    }
+
+    public Car searchCarById(int idCriterion){
+        for (Car c : carDataArray) {
+                    if (c.id == idCriterion) {
+                        return c;
+                    }
+                }
+                return null;
     }
 
     public boolean searchUserByString(String criterion){
@@ -221,25 +237,46 @@ public class AdminInterface extends Interface {
 
     }
 
-    public void updateUserHandler(){
+    public User modifyUserHandler(){
         int idCriterion;
         User result;
 
-        System.out.print("Enter the User ID you want to update: ");
+        System.out.print("Enter the User ID you want to modify: ");
         try{
             idCriterion = Integer.parseInt(inputReader.nextLine());
         }catch(NumberFormatException e){
             System.out.println("Input not recognized. Please try again!");
-            return;
+            return null;
         }
         result = searchUserById(idCriterion);
 
         if (result == null){
             System.out.println("User not found.");
-            return;
+            return null;
         }
+        
+        return result;
+    }
 
-        updateUser(result);
+    public Car modifyCarHandler(){
+        int idCriterion;
+        Car result;
+
+        System.out.print("Enter the Car ID you want to modify: ");
+        try{
+            idCriterion = Integer.parseInt(inputReader.nextLine());
+        }catch(NumberFormatException e){
+            System.out.println("Input not recognized. Please try again!");
+            return null;
+        }
+        result = searchCarById(idCriterion);
+
+        if (result == null){
+            System.out.println("Car not found.");
+            return null;
+        }
+        
+        return result;
     }
 
     public void updateUser(User user){
@@ -286,15 +323,67 @@ public class AdminInterface extends Interface {
         }
     }
 
-    public void deleteUser(){}
+    public void deletionHandler(User user){
+        System.out.println("Confirm deletion of user "+user.getUsername()+"?");
+        String menu =
+        """
+        [1]  ---------------------- Confirm
+        [2]  ---------------------- Cancel
+        """;
+        switch (optionHandler(menu, 2)) {
+            case 1:
+                delete(user);
+                System.out.println("User deleted successfully.");
+                break;
+            case 2:
+                System.out.println("Deletion cancelled.");
+                break;
+
+        }
+    }
+
+    public void deletionHandler(Car car){
+        System.out.println("Confirm deletion of car "+car.getModel()+"?");
+        String menu =
+        """
+        [1]  ---------------------- Confirm
+        [2]  ---------------------- Cancel
+        """;
+        switch (optionHandler(menu, 2)) {
+            case 1:
+                delete(car);
+                System.out.println("Car deleted successfully.");
+                break;
+            case 2:
+                System.out.println("Deletion cancelled.");
+                break;
+
+        }
+    }
+
+    public void delete(User user){
+        for (int x = 0; x < userDataArray.length; x++){
+            if (userDataArray[x]==user){
+                userDataArray[x] = null;
+                return;
+            }
+        }
+    }
+
+    public void delete(Car car){
+        for (int x = 0; x < carDataArray.length; x++){
+            if (carDataArray[x]==car){
+                carDataArray[x] = null;
+                return;
+            }
+        }
+    }
 
     public void addCar(){}
 
     public void addCarHandler(){}
 
     public void updateCar(){}
-
-    public void deleteCar(){}
 
     public void getRevenue(){}
 
