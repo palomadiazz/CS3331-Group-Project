@@ -13,20 +13,22 @@ public class Login {
     }
     
     public User supermenu(){
+        User user;
         String menu =
         """
-                ===============================================
-                MAIN MENU
+        ===============================================
+        MAIN MENU
                                    
-                [1] --- Existing User? --- LOG IN
-                [2] ------ New User? ----- REGISTER
-                [3] ---------------------- EXIT
+        [1] --- Existing User? --- LOG IN
+        [2] ------ New User? ----- REGISTER
+        [3] ---------------------- EXIT
         """;
 
         while (true){
             switch (optionHandler(menu, 3)) {
                 case 1:
-                    return actionLogin();
+                    user = actionLogin();
+                    if (user!=null) return user;
                 case 2:
                     System.out.println("Welcome, new user!");
                     actionRegister();
