@@ -3,7 +3,27 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class NewRunShop {
-    public static void main(String[] args){}
+    public static void main(String[] args){
+        Scanner inputReader = new Scanner(System.in);
+        User[] userDataArray = loadUsers();
+        Car[] carDataArray = loadCars();
+        User currentUser;
+        CustomerInterface currentCustomerInterface;
+        AdminInterface currentAdminInterface;
+
+        if (userDataArray == null || carDataArray == null){
+            System.out.println("RunShop: CSVs not found.");
+            return;
+        }
+
+        
+        Login login = new Login(inputReader, userDataArray, carDataArray);
+
+        do { 
+            currentUser = login.supermenu();
+        } while (currentUser != null);
+
+    }
 
     public static int linesInFile(File file){
         
@@ -24,11 +44,61 @@ public class NewRunShop {
 
     public static User[] loadUsers(){
         File userDataCsv = new File("car_data.csv");
+        String[] parts;
+        int count = 0;
         if (!userDataCsv.exists()) {
             return null;
         }
         User[] userDataArray = new User[linesInFile(userDataCsv)];
-        return userDataArray;
+
+        try (Scanner fileReader = new Scanner(userDataCsv)) {
+            if (fileReader.hasNextLine()) fileReader.nextLine(); // skip header
+
+
+            while (fileReader.hasNextLine()) {
+            String line = fileReader.nextLine().trim();
+            if (line.isEmpty()) continue;
+
+
+            parts = line.split(",");
+            if (parts.length < 9) continue; // malformed line
+
+
+            try{
+                int idIn = Integer.parseInt(parts[0].trim());
+                String firstNameIn = parts[1].trim();
+                String lastNameIn = parts[2].trim();
+                double moneyAvailableIn = 0;
+                if (!parts[3].trim().isEmpty()){
+                    moneyAvailableIn = Double.parseDouble(parts[3].trim());
+                }
+                int carsPurchasedIn = 0;
+                if (!parts[4].trim().isEmpty()){
+                    carsPurchasedIn = Integer.parseInt(parts[4].trim());
+                }
+                boolean membershipIn = false;
+                if (!parts[5].trim().isEmpty()){
+                    membershipIn = parts[5].trim().equalsIgnoreCase("TRUE");
+                }
+                String usernameIn = parts[6].trim();
+                String passwordIn = parts[7].trim();
+                String userType = parts[8].trim();
+                if (userType.equalsIgnoreCase("Customer")) {
+                userDataArray[count] = new Customer(idIn, firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableIn, carsPurchasedIn, membershipIn);
+                } else {
+                userDataArray[count] = new Admin(idIn, firstNameIn, lastNameIn, usernameIn, passwordIn);
+                }
+                count++;
+            } catch (NumberFormatException e) {
+                System.out.println("Skipping bad user line: " + line);
+            }
+            }
+        } catch (FileNotFoundException e) {
+            return null;
+        }
+
+
+    return userDataArray;
     }
 
     public static Car[] loadCars(){

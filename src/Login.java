@@ -1,4 +1,3 @@
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
@@ -7,15 +6,13 @@ import java.util.Scanner;
 public class Login {
     private Scanner inputReader;
     private User[] userDataArray;
-    private Car[] carDataArray;
 
     public Login(Scanner inputReader, User[] userDataArray, Car[] carDataArray){
         this.inputReader = inputReader;
         this.userDataArray = userDataArray;
-        this.carDataArray = carDataArray;
     }
     
-    public void supermenu(){
+    public User supermenu(){
         String menu =
         """
                 ===============================================
@@ -29,51 +26,32 @@ public class Login {
         while (true){
             switch (optionHandler(menu, 3)) {
                 case 1:
-                    actionLogin();              
-                    break;
+                    return actionLogin();
                 case 2:
                     System.out.println("Welcome, new user!");
                     actionRegister();
                     break;
                 case 3:
                     System.out.println("Thank you for using Miner Cars Dealership!");
-                    return;
+                    return null;
             }
         }
     };
 
   
-    public void actionLogin() {
+    public User actionLogin() {
         System.out.print("Username: ");
         String username = inputReader.nextLine();
         System.out.print("Password: ");
         String password = inputReader.nextLine();
-
-        User found = null;
         for (User u : userDataArray) {
             if (u != null && u.getUsername().equals(username) && u.checkPassword(password)) {
-                found = u;
-                break;
+                System.out.println("\nWelcome, "+username+"!");
+                return u;
             }
         }
-
-        if (found == null) {
-            System.out.println("Invalid username or password.");
-            return;
-        }
-        if (found instanceof Customer) {
-            CustomerInterface ci = new CustomerInterface(
-                inputReader, userDataArray, carDataArray, (Customer) found, 
-                new File("user_data.csv"), new File("car_data.csv")
-            );
-            ci.supermenu();
-        } else if (found instanceof Admin) {
-            AdminInterface ai = new AdminInterface(
-                inputReader, userDataArray, carDataArray, (Admin) found,
-                new File("user_data.csv"), new File("car_data.csv")
-            );
-            ai.supermenu();
-        }
+        System.out.println("\nIncorrect credentials. Please try again.");
+        return null;
     }
 
     public void actionRegister(){
