@@ -4,9 +4,14 @@ import java.util.Scanner;
 
 public class NewRunShop {
     public static void main(String[] args){
+        File userDataCsv = new File("user_data.csv");
+        File carDataCsv = new File("car_data.csv");
         Scanner inputReader = new Scanner(System.in);
-        User[] userDataArray = loadUsers();
-        Car[] carDataArray = loadCars();
+        User[] userDataArray = loadUsers(userDataCsv);
+        Car[] carDataArray = loadCars(carDataCsv);
+        File logFile = new File("log.txt");
+        Log log = new Log(logFile);
+
         User currentUser;
         CustomerInterface currentCustomerInterface;
         AdminInterface currentAdminInterface;
@@ -16,12 +21,20 @@ public class NewRunShop {
             return;
         }
 
-        
+
         Login login = new Login(inputReader, userDataArray, carDataArray);
 
-        do { 
+        currentUser = login.supermenu();
+        while (currentUser != null) { 
+            if (currentUser.getType().equals("Customer")){
+                currentCustomerInterface = new CustomerInterface(inputReader, userDataArray, carDataArray, (Customer) currentUser, userDataCsv, carDataCsv);
+                currentCustomerInterface.supermenu();
+            } else if (currentUser.getType().equals("Admin")){
+                currentAdminInterface = new AdminInterface(inputReader, userDataArray, carDataArray, (Admin) currentUser, userDataCsv, carDataCsv);
+                currentAdminInterface.supermenu();
+            }
             currentUser = login.supermenu();
-        } while (currentUser != null);
+        }
 
     }
 
@@ -42,16 +55,15 @@ public class NewRunShop {
         }
     }
 
-    public static User[] loadUsers(){
-        File userDataCsv = new File("car_data.csv");
+    public static User[] loadUsers(File file){
         String[] parts;
         int count = 0;
-        if (!userDataCsv.exists()) {
+        if (!file.exists()) {
             return null;
         }
-        User[] userDataArray = new User[linesInFile(userDataCsv)];
+        User[] userDataArray = new User[linesInFile(file)];
 
-        try (Scanner fileReader = new Scanner(userDataCsv)) {
+        try (Scanner fileReader = new Scanner(file)) {
             if (fileReader.hasNextLine()) fileReader.nextLine(); // skip header
 
 
@@ -101,15 +113,14 @@ public class NewRunShop {
     return userDataArray;
     }
 
-    public static Car[] loadCars(){
-        File carDataCsv = new File("car_data.csv");
+    public static Car[] loadCars(File file){
         String[] parts;
         int count = 0;
-        if (!carDataCsv.exists()) {
+        if (!file.exists()) {
             return null;
         }
-        Car[] carDataArray = new Car[linesInFile(carDataCsv)];
-        try (Scanner fileReader = new Scanner(carDataCsv)) {
+        Car[] carDataArray = new Car[linesInFile(file)];
+        try (Scanner fileReader = new Scanner(file)) {
             if (fileReader.hasNextLine()) fileReader.nextLine(); // skip header
             while (fileReader.hasNextLine()){
                 String line = fileReader.nextLine().trim();
