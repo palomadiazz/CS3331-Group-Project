@@ -34,8 +34,10 @@ public class CustomerInterface extends Interface {
                     purchaseCar();
                     break;
                 case 4:
+                    viewInvoices();
                     break;
                 case 5:
+                    returnCar();
                     break;
                 case 6:
                     System.out.println("Thank you for choosing Miner Car Dealership!");
@@ -144,7 +146,7 @@ public class CustomerInterface extends Interface {
                 int idCriterion;
                 try {
                     System.out.print("Enter ID: ");
-                    criterion = inputReader.next();
+                    criterion = inputReader.nextLine();
                     idCriterion = Integer.parseInt(criterion);
 
                 } catch (NumberFormatException e){
@@ -168,24 +170,24 @@ public class CustomerInterface extends Interface {
                 submenuCarByCondition();
                 break;
             case 4: 
-                int priceCriterion;
+                double priceCriterion;
                 boolean found = false;
 
                 try {
                     System.out.print("Enter price: ");
-                    criterion = inputReader.next();
+                    criterion = inputReader.nextLine();
                     
-                    priceCriterion = Integer.parseInt(criterion);
+                    priceCriterion = Double.parseDouble(criterion);
                 } catch (NumberFormatException e){
                     System.out.println("Mismatched input. Returning...");
                     return;
                 }
 
                 for (int x = 0; x < carDataArray.length; x++){
-                    if (Math.abs(carDataArray[x].price-priceCriterion)<=5000) {
+                    if (carDataArray[x] != null && Math.abs(carDataArray[x].getPrice() - priceCriterion) <= 5000) {
                         carDataArray[x].displayCar();
                         found = true;
-                    }                           
+                    }
                 }
 
                 if (!found) {
@@ -195,6 +197,120 @@ public class CustomerInterface extends Interface {
         }
     }
 
+
+    public void purchaseCar(){
+        System.out.print("Enter car ID to purchase: ");
+        String input = inputReader.nextLine();
+        int carID;
+
+        try{
+            carID = Integer.parseInt(input);
+        }catch(NumberFormatException e){
+            System.out.println("Invalid car ID.");
+            return;
+        }
+
+        Car car = carById(carID);
+        if (car == null){
+            System.out.println("Car not found.");
+            return;
+        }
+
+        if (car.getCarsAvailable() <= 0){
+            System.out.println("This car is currently out of stock.");
+            return;
+        }
+
+        Customer customer = (Customer) user;
+        Invoice invoice = new Invoice(invoices.size() + 1, customer, car);
+        if(customer.getMoneyAvailable() < invoice.getFinalPrice()){
+            try{
+                throw new InsufficientFundsException("Not enough money to purchase this car.");
+            }catch(InsufficientFundsException e){
+                System.out.println(e.getMessage());
+            }
+            return;
+        }
+
+        // Updates customers balance, pruchase count, and inventory
+        customer.setMoneyAvailable(customer.getMoneyAvailable() - invoice.getFinalPrice());
+        customer.setCarsPurchased(customer.getCarsPurchased() + 1);
+        car.setCarsAvailable(car.getCarsAvailable() - 1);
+
+        // Updates the invoice and saves it
+        invoices.add(invoice);
+        saveUsers();
+        saveCars();
+        System.out.println("\nCar purchased successfully");
+        invoice.displayInvoice();
+    }
+    
+    // Shows all invoices
+    public void viewInvoices(){
+    boolean found = false;
+
+    // Looks through the invoices and checks for the customer
+    for(Invoice invoice : invoices){
+        if(invoice.getCustomer().getUsername().equals(user.getUsername())){
+            invoice.displayInvoice();
+            found = true;
+        }
+    }
+    if(!found){
+        System.out.println("You do not have any invoices yet.");
+    }
+}
+
+// Lets customer return a purchased car
+public void returnCar() {
+    System.out.print("Enter the car ID you want to return: ");
+    String input = inputReader.nextLine();
+    int carID;
+    // Checks if their ID is correct
+    try{
+        carID = Integer.parseInt(input);
+    }catch(NumberFormatException e){
+        System.out.println("Invalid car ID.");
+        return;
+    }
+    Customer customer = (Customer) user;
+    Invoice foundInvoice = null;
+
+    // Find an invoice for this customer and car
+    for(Invoice invoice : invoices){
+        if(invoice.getCustomer().getUsername().equals(customer.getUsername()) && invoice.getCar().getId() == carID && !invoice.isReturned()){
+            foundInvoice = invoice;
+            break;
+        }
+    }
+
+    if(foundInvoice == null){
+        System.out.println("No unreturned purchase found for that car ID.");
+        return;
+    }
+
+    // Refund the full amount paid
+    customer.setMoneyAvailable(customer.getMoneyAvailable() + foundInvoice.getFinalPrice());
+
+    // Update the customer's purchase count
+    customer.setCarsPurchased(customer.getCarsPurchased() - 1);
+
+    // Put the car back into inventory
+    Car car = foundInvoice.getCar();
+    car.setCarsAvailable(car.getCarsAvailable() + 1);
+
+    // Mark the invoice as returned
+    foundInvoice.markReturned();
+    saveUsers();
+    saveCars();
+    System.out.println("\nCar returned successfully!");
+    System.out.printf("Refund: $%.2f%n", foundInvoice.getFinalPrice());
+    System.out.printf("New balance: $%.2f%n", customer.getMoneyAvailable());
+}
+
+
+
+    // Lets customers select a car by its type and then shows mathcing cars.
     public void submenuCarByType(){
         String menu = 
         """
@@ -207,17 +323,26 @@ public class CustomerInterface extends Interface {
         """;
         String typeIn = "Placeholder";
 
-        switch (optionHandler(menu, 4)) {
-            case 1 -> typeIn = "Hatchback";
-            case 2 -> typeIn = "Pickup";
-            case 3 -> typeIn = "Sedan";
-            case 4 -> typeIn = "SUV";   
+        switch (optionHandler(menu, 4)){
+            case 1:
+                typeIn = "Hatchback";
+                break;
+            case 2:
+                typeIn = "Pickup";
+                break;
+            case 3:
+                typeIn = "Sedan";
+                break;
+            case 4:
+                typeIn = "SUV";
+                break;
         }
         if (!printCarByType(typeIn)){
             System.out.println("Car not found.");
         }
     }
 
+    // Lets customers select a car by its condition and then shows mathcing cars.
     public void submenuCarByCondition(){
         String menu = 
         """
@@ -228,48 +353,66 @@ public class CustomerInterface extends Interface {
         """;
         String conditionIn = "Placeholder";
 
-        switch (optionHandler(menu, 2)) {
-            case 1 -> conditionIn = "New";
-            case 2 -> conditionIn = "Used";
+        switch (optionHandler(menu, 2)){
+            case 1:
+                conditionIn = "New";
+                break;
+            case 2:
+                conditionIn = "Used";
+                break;
         }
-        if (!printCarByCondition(conditionIn)){
+        if(!printCarByCondition(conditionIn)){
             System.out.println("Car not found.");
         }
 
     }
     
+
+    // Searches the car array for a car with the ID used and returns it.
     public Car carById(int idIn){
-        for (int x = 0; x < carDataArray.length; x++){
-            if (carDataArray[x].id==idIn) {
+        for(int x = 0; x < carDataArray.length; x++){
+            if (carDataArray[x] != null && carDataArray[x].id == idIn) {
                 return carDataArray[x];
-            }                           
+            }
         }
         return null;
     }
 
+    // Shows all car the match the type wanted and returns true if the car is found.
     public boolean printCarByType(String carTypeIn){
         boolean found = false;
-        for (int x = 0; x < this.carDataArray.length; x++){
-            if (this.carDataArray[x].getCarType().equals(carTypeIn)) {
-                carDataArray[x].displayCar();
-            }                           
-        }
-        return found;
-    }
 
-    public boolean printCarByCondition(String conditionIn){
-        boolean found = false;
-        for (int x = 0; x < carDataArray.length; x++){
-            if (carDataArray[x].condition.equals(conditionIn)) {
+        for(int x = 0; x < carDataArray.length; x++){
+            if(carDataArray[x] != null && carDataArray[x].getCarType().equalsIgnoreCase(carTypeIn)){
                 carDataArray[x].displayCar();
                 found = true;
-            }                           
+            }
         }
         return found;
     }
 
+    // Shows all cars with the wanted condition and returns true if the car is found.
+    public boolean printCarByCondition(String conditionIn) {
+        boolean found = false;
+
+        for(int x = 0; x < carDataArray.length; x++){
+            if(carDataArray[x] != null && carDataArray[x].getCondition().equalsIgnoreCase(conditionIn)){
+                carDataArray[x].displayCar();
+                found = true;
+            }
+        }
+        return found;
+    }
+
+    // Shows all cars with the wanted price and returns true if the car is found.
     public boolean printCarByPrice(double priceIn){
         boolean found = false;
+        for(int x = 0; x < carDataArray.length; x++){
+            if(carDataArray[x] != null && carDataArray[x].getPrice() <= priceIn){
+                carDataArray[x].displayCar();
+                found = true;
+            }
+        }
         return found;
     }
 

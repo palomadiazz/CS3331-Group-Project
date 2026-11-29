@@ -63,6 +63,7 @@ public class AdminInterface extends Interface {
                     if (tempCar != null) deletionHandler(tempCar);
                     break;
                 case 10:
+                    getRevenue();
                     break;
                 case 11:
                     System.out.println("Thank you for choosing Miner Car Dealership!");
@@ -75,16 +76,16 @@ public class AdminInterface extends Interface {
     }
 
     public void displayUsers(){
-        for (User u : userDataArray) {
+        for (User u : userDataArray){
             if (u != null) u.displayProfile();
-                    }
+        }
     }
 
     public void searchUsersHandler(){
         String criterion;
         
         System.out.print("Enter search criteria: ");
-        criterion = inputReader.next();
+        criterion = inputReader.nextLine();
 
         try{
             int idCriterion;
@@ -108,8 +109,8 @@ public class AdminInterface extends Interface {
     }
 
     public User searchUserById(int idCriterion){
-        for (User u : userDataArray) {
-            if (u.id == idCriterion) {
+        for(User u : userDataArray){
+            if(u != null && u.id == idCriterion){
                 return u;
             }
         }
@@ -117,22 +118,21 @@ public class AdminInterface extends Interface {
     }
 
     public Car searchCarById(int idCriterion){
-        for (Car c : carDataArray) {
-                    if (c.id == idCriterion) {
-                        return c;
-                    }
-                }
-                return null;
+        for(Car c : carDataArray){
+            if(c != null && c.id == idCriterion){
+                return c;
+            }
+        }
+        return null;
     }
 
     public boolean searchUserByString(String criterion){
         boolean found = false;
-
-        for (User u : userDataArray) {
-            if (u.username.contains(criterion) || u.firstName.contains(criterion) || u.lastName.contains(criterion)) {
+        for(User u : userDataArray){
+            if (u != null && (u.username.contains(criterion) || u.firstName.contains(criterion)|| u.lastName.contains(criterion))) {
                 u.displayProfile();
                 found = true;
-            }                           
+            }
         }
         return found;
     }
@@ -302,19 +302,22 @@ public class AdminInterface extends Interface {
                     user.setFirstName(inputReader.nextLine());
                     break;
                 case 2:
-                    System.out.print("Enter new first name: ");
+                    System.out.print("Enter new last name: ");
                     user.setLastName(inputReader.nextLine());
                     break;
                 case 3:
-                    String usernameIn;
+                     String usernameIn;
 
                     System.out.print("\nEnter new username: ");
                     usernameIn = inputReader.nextLine();
+
                     while (hasDupeUsername(usernameIn)){
                         System.out.print("\nThis username is taken!");
                         System.out.print("\nEnter new username: ");
                         usernameIn = inputReader.nextLine();
                     }
+
+                    user.setUsername(usernameIn);
                     break;
                 case 4:
                     System.out.print("Enter new password: ");
@@ -526,7 +529,60 @@ public class AdminInterface extends Interface {
         System.out.println("New car "+modelIn+" added!");
     }
 
-    public void getRevenue(){}
+    public void getRevenue(){
+        System.out.println("\n[][][] GET REVENUE [][][]");
+        System.out.println("[1] Search by Car ID");
+        System.out.println("[2] Search by Car Type");
+        System.out.print("Option: ");
+
+        String option = inputReader.nextLine();
+        int totalSold = 0;
+        double totalRevenue = 0;
+
+        // Searches invoices by car ID
+        if(option.equals("1")){
+            System.out.print("Enter car ID: ");
+            String input = inputReader.nextLine();
+            int carID;
+            try{
+                carID = Integer.parseInt(input);
+            }catch(NumberFormatException e){
+                System.out.println("Invalid car ID.");
+                return;
+            }
+
+            // Counts the sales and revenue for the car with that ID
+            for(Invoice invoice : invoices){
+                if(invoice.getCar().getId() == carID && !invoice.isReturned()){
+                    totalSold++;
+                    totalRevenue += invoice.getFinalPrice();
+                }
+            }
+
+        // Searches invoices by car type
+        }else if(option.equals("2")){
+            System.out.print("Enter car type (Sedan, SUV, Pickup, Hatchback): ");
+            String carType = inputReader.nextLine();
+
+            // Counts the sales and revenue for the selected car type
+            for(Invoice invoice : invoices){
+                if(invoice.getCar().getCarType().equalsIgnoreCase(carType)
+                        && !invoice.isReturned()){
+                    totalSold++;
+                    totalRevenue += invoice.getFinalPrice();
+                }
+            }
+
+        }else{
+            System.out.println("Invalid option.");
+            return;
+        }
+
+        // Displays the total cars sold and revenue
+        System.out.println("\n[][][] REVENUE REPORT [][][]");
+        System.out.println("Cars Sold: " + totalSold);
+        System.out.printf("Total Revenue: $%.2f%n", totalRevenue);
+    }
 
     public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
             User[] newArray = new User[userDataArray.length + 1];
@@ -548,6 +604,7 @@ public class AdminInterface extends Interface {
 
     public void addAdmin(String firstName, String lastName, String username, String password){
             User[] newArray = new User[userDataArray.length + 1];
+            System.arraycopy(userDataArray, 0, newArray, 0, userDataArray.length);
             newArray[this.userDataArray.length] = new Admin(
                 this.userDataArray.length + 1, 
                 firstName,         

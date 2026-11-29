@@ -2,6 +2,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
+import java.util.ArrayList;
+
 
 public abstract class Interface {
     protected Scanner inputReader;
@@ -10,6 +12,8 @@ public abstract class Interface {
     protected User user;
     protected File userDataCsv;
     protected File carDataCsv;
+    protected static ArrayList<Invoice> invoices = new ArrayList<>();
+
 
     public Interface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, User user, File userDataCsv, File carDataCsv){
         this.inputReader = inputReader;
@@ -23,27 +27,27 @@ public abstract class Interface {
     public abstract void supermenu();
 
     public int optionHandler(String menu, int max){
-        String option;
-        int parsedOption;
+        System.out.println(menu);
+        System.out.print("Option: ");
 
-        while (true){
-            System.out.println(menu);
+        String input = inputReader.nextLine();
+        int option;
 
-            System.out.print("\nOption: ");
-            option = this.inputReader.next();
+        try{
+            option = Integer.parseInt(input);
 
-            try {
-                parsedOption = Integer.parseInt(option);
-                if (parsedOption > 0 && parsedOption <= max) {
-                    return parsedOption;
-                }
-            } catch (NumberFormatException e) {
-            } finally {
-                System.out.println("Input not recognized. Please try again!");
+            if (option < 1 || option > max) {
+                System.out.println("Invalid option. Please try again.");
+                return 0;
             }
-        }
+
+        }catch (NumberFormatException e){
+            System.out.println("Invalid option. Please try again.");
+            return 0;
     }
-    
+
+    return option;
+}
     public void displayCars(){
         for (Car c: carDataArray) {
             if (c != null) c.displayCar();

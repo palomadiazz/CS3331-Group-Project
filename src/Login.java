@@ -110,25 +110,26 @@ public class Login {
     };
 
     public int optionHandler(String menu, int max){
-        String option;
-        int parsedOption;
+        System.out.println(menu);
+        System.out.print("Option: ");
 
-        while (true){
-            System.out.println(menu);
+        String input = inputReader.nextLine();
+        int option;
 
-            System.out.print("Option: ");
-            option = this.inputReader.nextLine().strip();
+        try{
+            option = Integer.parseInt(input);
 
-            try {
-                parsedOption = Integer.parseInt(option);
-                if (parsedOption > 0 && parsedOption <= max) {
-                    return parsedOption;
-                }
-            } catch (NumberFormatException e) {
-            } finally {
-                System.out.println("Input not recognized. Please try again!");
+            if (option < 1 || option > max) {
+                System.out.println("Invalid option. Please try again.");
+                return 0;
             }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid option. Please try again.");
+            return 0;
         }
+
+        return option;
     }
     
     public boolean hasDupeUsername(String usernameIn){
