@@ -52,6 +52,7 @@ public class AdminInterface extends Interface {
                     displayCars();
                     break;
                 case 7:
+                    addCarHandler();
                     break;
                 case 8:
                     tempCar = modifyCarHandler();
@@ -185,7 +186,7 @@ public class AdminInterface extends Interface {
         System.out.print("\nEnter customer password: ");
         passwordIn = inputReader.nextLine();
 
-        System.out.print("\nEter customer budget: ");
+        System.out.print("\nEnter customer budget: ");
         moneyAvailableIn = inputReader.nextLine();
         try {
             moneyAvailableDouble = Double.valueOf(moneyAvailableIn);
@@ -424,7 +425,106 @@ public class AdminInterface extends Interface {
         }
     }
 
-    public void addCarHandler(){}
+    public void addCarHandler(){
+        String typeIn = "Placeholder";
+        String modelIn;
+        String conditionIn;
+        String colorIn;
+        int capacityIn;
+        int mileageIn;
+        String fuelTypeIn;
+        String transmissionIn;
+        String vinIn;
+        Double priceIn;
+        int carsAvailableIn;
+
+        String stringTemp;
+
+        String menu = 
+        """
+        SELECT CAR TYPE
+        [1]  ---------------------- Hatchback
+        [2]  ---------------------- Pickup
+        [3]  ---------------------- Sedan
+        [4]  ---------------------- SUV
+        [5]  ---------------------- Cancel
+        """;
+
+        switch (optionHandler(menu, 5)) {
+            case 1:
+                typeIn = "Hatchback";
+                break;
+            case 2:
+                typeIn = "Pickup";
+                break;
+            case 3:
+                typeIn = "Sedan";
+                break;
+            case 4:
+                typeIn = "SUV";
+                break;
+            case 5:
+                return;
+        }
+        
+        System.out.print("\nEnter car model: ");
+        modelIn = inputReader.nextLine();
+
+        System.out.print("\nEnter car condition: ");
+        conditionIn = inputReader.nextLine();
+
+        System.out.print("\nEnter car color: ");
+        colorIn = inputReader.nextLine();
+
+        System.out.print("\nEnter car capacity: ");
+        stringTemp = inputReader.nextLine();
+        try {
+            capacityIn = Integer.parseInt(stringTemp);
+        } catch (NumberFormatException e) {
+            System.out.println("\nInput not recognized. Please try again!");
+            return;
+        }
+
+        System.out.print("\nEnter car mileage: ");
+        stringTemp = inputReader.nextLine();
+        try {
+            mileageIn = Integer.parseInt(stringTemp);
+        } catch (NumberFormatException e) {
+            System.out.println("\nInput not recognized. Please try again!");
+            return;
+        }
+
+        System.out.print("\nEnter car fuel type: ");
+        fuelTypeIn = inputReader.nextLine();
+
+        System.out.print("\nEnter car transmission: ");
+        transmissionIn = inputReader.nextLine();
+
+        System.out.print("\nEnter car VIN: ");
+        vinIn = inputReader.nextLine();
+
+        System.out.print("\nEnter car price: ");
+        stringTemp = inputReader.nextLine();
+        try {
+            priceIn = Double.valueOf(stringTemp);
+        } catch (NumberFormatException e) {
+            System.out.println("\nInput not recognized. Please try again!");
+            return;
+        }
+
+        System.out.print("\nEnter car availability: ");
+        stringTemp = inputReader.nextLine();
+        try {
+            carsAvailableIn = Integer.parseInt(stringTemp);
+        } catch (NumberFormatException e) {
+            System.out.println("\nInput not recognized. Please try again!");
+            return;
+        }
+
+        addCar(typeIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+
+        System.out.println("New car "+modelIn+" added!");
+    }
 
     public void getRevenue(){}
 
@@ -443,7 +543,6 @@ public class AdminInterface extends Interface {
                 0, 
                 membership);
             this.userDataArray = newArray;
-            saveUsers();
 
         }
 
@@ -456,7 +555,6 @@ public class AdminInterface extends Interface {
                 username, 
                 password);
             this.userDataArray = newArray;
-            saveUsers();
 
         }
     
@@ -481,6 +579,5 @@ public class AdminInterface extends Interface {
         }
 
         this.carDataArray = newArray;
-        saveCars();
     }
 }
