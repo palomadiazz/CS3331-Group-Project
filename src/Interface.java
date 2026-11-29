@@ -107,8 +107,8 @@ public abstract class Interface {
     }
 
     public boolean hasDupeUsername(String usernameIn){
-        for (User userDataArray1 : this.userDataArray) {
-            if (userDataArray1.username.equals(usernameIn)) {
+        for (User u : this.userDataArray) {
+            if (u != null && u.username.equals(usernameIn)) {
                 return true;
             }
         }

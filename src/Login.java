@@ -133,7 +133,7 @@ public class Login {
     
     public boolean hasDupeUsername(String usernameIn){
         for (User u : this.userDataArray) {
-            if (u.username.equals(usernameIn)) {
+            if (u != null && u.username.equals(usernameIn)) {
                 return true;
             }
         }
