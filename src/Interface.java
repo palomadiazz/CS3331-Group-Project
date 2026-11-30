@@ -4,7 +4,10 @@ import java.io.IOException;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-
+/**
+* Abstract base class for customer and admin menu interfaces.
+* Provides shared input handling, display, and file-saving functionality.
+*/
 public abstract class Interface {
     protected Scanner inputReader;
     protected User[] userDataArray;
