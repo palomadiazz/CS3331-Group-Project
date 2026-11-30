@@ -197,7 +197,11 @@ public class CustomerInterface extends Interface {
         }
     }
 
-
+/**
+* Processes a car purchase for the logged-in customer.
+* Validates the ID and stock, applies members discount via Invoice,
+* checks funds, updates balances and inventory, and saves the invoice.
+*/
     public void purchaseCar(){
         System.out.print("Enter car ID to purchase: ");
         String input = inputReader.nextLine();
@@ -245,7 +249,9 @@ public class CustomerInterface extends Interface {
         invoice.displayInvoice();
     }
     
-    // Shows all invoices
+    /**
+    * Displays all invoices belonging to the currently logged-in customer.
+    */
     public void viewInvoices(){
     boolean found = false;
 
@@ -261,7 +267,10 @@ public class CustomerInterface extends Interface {
     }
 }
 
-// Lets customer return a purchased car
+/**
+* Allows the customer to return a previously purchased car.
+* Refunds the final price, restores inventory, and marks the invoice returned.
+*/
 public void returnCar() {
     System.out.print("Enter the car ID you want to return: ");
     String input = inputReader.nextLine();
