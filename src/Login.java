@@ -41,7 +41,10 @@ public class Login {
         }
     };
 
-  
+/**
+* Prompts for credentials and returns the matching User if authentication succeeds.
+* @return the authenticated User, or null if login fails.
+*/
     public User actionLogin() {
         System.out.print("Username: ");
         String username = inputReader.nextLine();
