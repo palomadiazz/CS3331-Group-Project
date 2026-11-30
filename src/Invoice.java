@@ -1,3 +1,8 @@
+/**
+* Represents a completed car purchase.
+* Calculates membership discount (10%) and sales tax (6.25%),
+* and tracks whether the car has been returned.
+*/
 public class Invoice{
     private int invoiceID;
     private String date;
@@ -8,7 +13,12 @@ public class Invoice{
     private double salesTax;
     private double finalPrice;
     private boolean returned;
-
+/**
+* Creates an invoice for a purchase and computes the final price.
+* @param invoiceID unique invoice number.
+* @param customer the purchasing customer.
+* @param car the car being purchased.
+*/
     public Invoice(int invoiceID, Customer customer, Car car){
         this.invoiceID = invoiceID;
         this.customer = customer;
