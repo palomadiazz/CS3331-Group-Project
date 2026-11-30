@@ -528,7 +528,10 @@ public class AdminInterface extends Interface {
 
         System.out.println("New car "+modelIn+" added!");
     }
-
+/**
+* Calculates and displays total cars sold and revenue.
+* either by car ID or by car type, excluding returned invoices.
+*/
     public void getRevenue(){
         System.out.println("\n[][][] GET REVENUE [][][]");
         System.out.println("[1] Search by Car ID");
