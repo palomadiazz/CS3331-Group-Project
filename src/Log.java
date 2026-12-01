@@ -5,7 +5,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 
-
+/**
+ * Handles writing timestamped messages to the log file.
+ */
 public class Log {
     protected File log;
 
@@ -20,7 +22,10 @@ public class Log {
         String formattedDate = date.format(format);  
         return "["+formattedDate+"] ";  
     }
-
+/**
+ * Writes a message to the log file with the current date and time.
+ * @param in the message to log
+ */
     public void writeToLog(String in){
         try {
         FileWriter myWriter = new FileWriter(log, true);
