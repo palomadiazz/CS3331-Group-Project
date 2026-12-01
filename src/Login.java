@@ -146,6 +146,9 @@ public class Login {
     
     public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
         User[] newArray = new User[userDataArray.length + 1];
+        
+        System.arraycopy(userDataArray, 0, newArray, 0, userDataArray.length);
+
         newArray[this.userDataArray.length] = new Customer(
             this.userDataArray.length + 1, 
             firstName,         
