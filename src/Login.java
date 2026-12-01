@@ -117,7 +117,9 @@ public class Login {
         System.out.println("New customer "+usernameIn+" registered!");
 
     };
-
+/**
+ * Displays a menu and returns a valid numeric choice.
+ */
     public int optionHandler(String menu, int max){
         System.out.println(menu);
         System.out.print("Option: ");
@@ -140,7 +142,9 @@ public class Login {
 
         return option;
     }
-    
+    /**
+ * Returns true if the given username already exists.
+ */
     public boolean hasDupeUsername(String usernameIn){
         for (User u : this.userDataArray) {
             if (u != null && u.username.equals(usernameIn)) {
@@ -149,7 +153,9 @@ public class Login {
         }
         return false;
     }
-    
+    /**
+ * Adds a newly registered customer to the user array and saves.
+ */
     public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
         User[] newArray = new User[userDataArray.length + 1];
         
@@ -168,7 +174,9 @@ public class Login {
         saveUsers();
 
     }
-    
+    /**
+ * Overwrites user_data.csv with the current contents of the user array.
+ */
     public void saveUsers(){
         try (FileWriter writer = new FileWriter("user_data.csv")) {
             writer.write("ID,First Name,Last Name,Money Available,Cars Purchased,MinerCars Membership,Username,Password,User Type\n");
