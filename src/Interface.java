@@ -5,9 +5,9 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 /**
-* Abstract base class for customer and admin menu interfaces.
-* Provides shared input handling, display, and file-saving functionality.
-*/
+ * Abstract base class providing shared menu handling and file saving
+ * for both customer and admin interfaces.
+ */
 public abstract class Interface {
     protected Scanner inputReader;
     protected User[] userDataArray;
@@ -28,7 +28,12 @@ public abstract class Interface {
     }
 
     public abstract void supermenu();
-
+/**
+ * Displays a menu and returns a valid option number.
+ * @param menu the menu text to display
+ * @param max the highest valid option number
+ * @return the selected option, or 0 if invalid
+ */
     public int optionHandler(String menu, int max){
         System.out.println(menu);
         System.out.print("Option: ");
