@@ -5,8 +5,8 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 /**
- * Abstract base class providing shared menu handling and file saving
- * for both customer and admin interfaces.
+ * Abstract base class for all role-based menus.
+ * Provides shared input handling, car display, and CSV saving.
  */
 public abstract class Interface {
     protected Scanner inputReader;
@@ -29,10 +29,10 @@ public abstract class Interface {
 
     public abstract void supermenu();
 /**
- * Displays a menu and returns a valid option number.
- * @param menu the menu text to display
- * @param max the highest valid option number
- * @return the selected option, or 0 if invalid
+ * Displays a numbered menu and returns a valid choice.
+ * @param menu the menu text
+ * @param max highest allowed option number
+ * @return the chosen option, or 0 if invalid
  */
     public int optionHandler(String menu, int max){
         System.out.println(menu);
@@ -56,12 +56,17 @@ public abstract class Interface {
 
     return option;
 }
+    /**
+ * Prints every non-null car in the inventory.
+ */
     public void displayCars(){
         for (Car c: carDataArray) {
             if (c != null) c.displayCar();
         }
     }
-
+/**
+ * Overwrites user_data.csv with the current user array.
+ */
     public void saveUsers(){
         try (FileWriter writer = new FileWriter("user_data.csv")) {
             writer.write("ID,First Name,Last Name,Money Available,Cars Purchased,MinerCars Membership,Username,Password,User Type\n");
@@ -93,7 +98,9 @@ public abstract class Interface {
             System.out.println("Failed to save users: " + e.getMessage());
         }
     }
-
+/**
+ * Overwrites car_data.csv with the current car array.
+ */
     public void saveCars(){
         try (FileWriter writer = new FileWriter("car_data.csv")) {
             // header
@@ -117,7 +124,11 @@ public abstract class Interface {
             System.out.println("Failed to save cars: " + e.getMessage());
         }
     }
-
+/**
+ * Checks whether a username is already taken.
+ * @param usernameIn the username to test
+ * @return true if the username already exists
+ */
     public boolean hasDupeUsername(String usernameIn){
         for (User u : this.userDataArray) {
             if (u != null && u.username.equals(usernameIn)) {
