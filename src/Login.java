@@ -2,7 +2,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
     
-
+/**
+ * Handles the initial login / register / exit screen.
+ */
 public class Login {
     private Scanner inputReader;
     private User[] userDataArray;
@@ -11,9 +13,8 @@ public class Login {
         this.inputReader = inputReader;
         this.userDataArray = userDataArray;
     }
-    /**
- * Displays the main menu and handles login, registration, or exit.
- * @return the authenticated User, or null on exit
+/**
+ * Shows the main menu and returns the logged-in user (or null on exit).
  */
     public User supermenu(){
         User user;
@@ -44,9 +45,9 @@ public class Login {
         }
     };
 
+
 /**
- * Prompts for username and password and returns the matching User.
- * @return the authenticated User, or null if credentials are invalid
+ * Asks for username and password and returns the matching User.
  */
     public User actionLogin() {
         System.out.print("Username: ");
@@ -62,7 +63,9 @@ public class Login {
         System.out.println("\nIncorrect credentials. Please try again.");
         return null;
     }
-
+/**
+ * Registers a new customer.
+ */
     public void actionRegister(){
         String firstNameIn;
         String lastNameIn;
