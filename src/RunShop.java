@@ -2,7 +2,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-public class NewRunShop {
+public class RunShop {
     public static void main(String[] args){
         File userDataCsv = new File("user_data.csv");
         File carDataCsv = new File("car_data.csv");
