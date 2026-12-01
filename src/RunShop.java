@@ -243,21 +243,23 @@ public class RunShop {
                 String line = fileReader.nextLine().trim();
                 if (line.isEmpty()) continue;
                 parts = line.split(",");
-                if (parts.length < 12) continue; // malformed line
+                if (parts.length < 14) continue; // malformed line
 
                 try{
-                    int idIn = Integer.parseInt(parts[0].trim());
+                    int idIn = Integer.parseInt(parts[5].trim());
                     String carType = parts[1].trim();
-                    String modelIn = parts[2].trim();
+                    String modelIn = parts[12].trim();
                     String conditionIn = parts[3].trim();
                     String colorIn = parts[4].trim();
-                    int capacityIn = Integer.parseInt(parts[5].trim());
-                    int mileageIn = Integer.parseInt(parts[6].trim());
-                    String fuelTypeIn = parts[7].trim();
-                    String transmissionIn = parts[8].trim();
-                    String vinIn = parts[9].trim();
-                    double priceIn = Double.parseDouble(parts[10].trim());
-                    int carsAvailableIn = Integer.parseInt(parts[11].trim());
+                    int capacityIn = Integer.parseInt(parts[0].trim());
+                    int mileageIn = Integer.parseInt(parts[7].trim());
+                    String fuelTypeIn = parts[11].trim();
+                    String transmissionIn = parts[9].trim();
+                    String vinIn = parts[10].trim();
+                    double priceIn = Double.parseDouble(parts[8].trim());
+                    int carsAvailableIn = Integer.parseInt(parts[2].trim());
+                    boolean hasTurboIn = parts[13].trim().equals("Yes");
+                    int yearIn = Integer.parseInt(parts[6].trim());
 
 
                     switch (carType) {
