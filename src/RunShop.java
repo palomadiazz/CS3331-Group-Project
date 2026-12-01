@@ -1,8 +1,17 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
+/**
+ * Main entry point for the Miner Cars dealership system.
+ * Loads user and car data, then runs the login and role-based menus.
+ */
 
 public class RunShop {
+    /**
+     * Starts the application, loads CSV data, and begins the menu loop.
+     * @param args command-line arguments (unused)
+     */
+
     public static void main(String[] args){
         File userDataCsv = new File("user_data.csv");
         File carDataCsv = new File("car_data.csv");
