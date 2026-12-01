@@ -26,7 +26,9 @@ public abstract class Interface {
         this.userDataCsv = userDataCsv;
         this.carDataCsv = carDataCsv;
     }
-
+/**
+ * Abstract method that each concrete interface must implement to show its menu.
+ */
     public abstract void supermenu();
 /**
  * Displays a numbered menu and returns a valid choice.
