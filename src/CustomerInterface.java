@@ -10,6 +10,9 @@ public class CustomerInterface extends Interface {
     }
 
     @Override
+    /**
+ * Runs the main customer menu loop until the customer logs out.
+ */
     public void supermenu() {
         String menu =
             """
@@ -356,9 +359,9 @@ public void returnCar() {
         if (!printCarByType(typeIn)){
             System.out.println("Car not found.");
         }
-    }
-
-    // Lets customers select a car by its condition and then shows mathcing cars.
+    }/**
+ * Sub-menu that lets the user filter cars by condition (New/Used).
+ */
     public void submenuCarByCondition(){
         String menu = 
         """
@@ -384,7 +387,11 @@ public void returnCar() {
     }
     
 
-    // Searches the car array for a car with the ID used and returns it.
+   /**
+ * Finds and returns a car by its ID.
+ * @param idIn the car ID to search for
+ * @return the matching Car, or null if not found
+ */
     public Car carById(int idIn){
         for(int x = 0; x < carDataArray.length; x++){
             if (carDataArray[x] != null && carDataArray[x].id == idIn) {
@@ -394,7 +401,9 @@ public void returnCar() {
         return null;
     }
 
-    // Shows all car the match the type wanted and returns true if the car is found.
+/**
+ * Prints all cars of the given type and returns whether any were found.
+ */
     public boolean printCarByType(String carTypeIn){
         boolean found = false;
 
@@ -406,8 +415,9 @@ public void returnCar() {
         }
         return found;
     }
-
-    // Shows all cars with the wanted condition and returns true if the car is found.
+/**
+ * Prints all cars matching the given condition and returns whether any were found.
+ */
     public boolean printCarByCondition(String conditionIn) {
         boolean found = false;
 
@@ -420,7 +430,9 @@ public void returnCar() {
         return found;
     }
 
-    // Shows all cars with the wanted price and returns true if the car is found.
+/**
+ * Prints all cars whose price is less than or equal to the given value.
+ */
     public boolean printCarByPrice(double priceIn){
         boolean found = false;
         for(int x = 0; x < carDataArray.length; x++){
