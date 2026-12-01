@@ -10,6 +10,9 @@ public class AdminInterface extends Interface {
     }
     
     @Override
+    /**
+ * Runs the main admin menu loop until the admin logs out.
+ */
     public void supermenu() {
         User tempUser;
         Car tempCar;
@@ -622,7 +625,9 @@ public class AdminInterface extends Interface {
         System.out.println("Cars Sold: " + totalSold);
         System.out.printf("Total Revenue: $%.2f%n", totalRevenue);
     }
-
+/**
+ * Adds a new Customer to the user array.
+ */
     public void addCustomer(String firstName, String lastName, String username, String password, double moneyAvailable, boolean membership){
             User[] newArray = new User[userDataArray.length + 1];
             
@@ -640,7 +645,9 @@ public class AdminInterface extends Interface {
             this.userDataArray = newArray;
 
         }
-
+/**
+ * Adds a new Admin to the user array.
+ */
     public void addAdmin(String firstName, String lastName, String username, String password){
             User[] newArray = new User[userDataArray.length + 1];
             System.arraycopy(userDataArray, 0, newArray, 0, userDataArray.length);
@@ -653,7 +660,9 @@ public class AdminInterface extends Interface {
             this.userDataArray = newArray;
 
         }
-    
+ /**
+ * Adds a new car of the given type to the car array.
+ */
     public void addCar(String carType, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable){
         Car[] newArray = new Car[carDataArray.length + 1];
 
