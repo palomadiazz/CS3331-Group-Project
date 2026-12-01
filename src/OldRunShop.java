@@ -11,7 +11,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
-
+/**
+ * Legacy main class kept for reference.
+ * Contains earlier menu and invoice implementations.
+ */
 public class OldRunShop {
 
     /** Main 
