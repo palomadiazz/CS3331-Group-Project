@@ -11,7 +11,10 @@ public class Login {
         this.inputReader = inputReader;
         this.userDataArray = userDataArray;
     }
-    
+    /**
+ * Displays the main menu and handles login, registration, or exit.
+ * @return the authenticated User, or null on exit
+ */
     public User supermenu(){
         User user;
         String menu =
@@ -42,9 +45,9 @@ public class Login {
     };
 
 /**
-* Prompts for credentials and returns the matching User if authentication succeeds.
-* @return the authenticated User, or null if login fails.
-*/
+ * Prompts for username and password and returns the matching User.
+ * @return the authenticated User, or null if credentials are invalid
+ */
     public User actionLogin() {
         System.out.print("Username: ");
         String username = inputReader.nextLine();
