@@ -1,3 +1,6 @@
+/**
+ * Abstract base class for all cars.
+ */
 public abstract class Car implements CarType{
     protected int id;
     protected String model;
@@ -94,7 +97,8 @@ public String getColor() {
 
     
     
-    
+    /** @return the car’s seating capacity */
+
     public abstract String getCarType();
 
 /** 
