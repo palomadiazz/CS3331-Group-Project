@@ -1,6 +1,8 @@
 import java.io.File;
 import java.util.Scanner;
-
+/**
+ * Admin menu controller. Handles all admin operations.
+ */
 public class AdminInterface extends Interface {
 
     public AdminInterface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, Admin admin, File userDataCsv, File carDataCsv) {
@@ -75,18 +77,16 @@ public class AdminInterface extends Interface {
         }
     }
 /**
- * Displays all users in the system.
+ * Displays every user in the system.
  */
-
     public void displayUsers(){
         for (User u : userDataArray){
             if (u != null) u.displayProfile();
         }
     }
 /**
- * Handles searching for a user by ID or by name/username.
+ * Searches for a user by ID or by partial name/username.
  */
-
     public void searchUsersHandler(){
         String criterion;
         
@@ -113,7 +113,9 @@ public class AdminInterface extends Interface {
         }
 
     }
-
+/**
+ * Returns a User matching the given ID, or null.
+ */
     public User searchUserById(int idCriterion){
         for(User u : userDataArray){
             if(u != null && u.id == idCriterion){
@@ -122,7 +124,9 @@ public class AdminInterface extends Interface {
         }
         return null;
     }
-
+/**
+ * Returns a Car matching the given ID, or null.
+ */
     public Car searchCarById(int idCriterion){
         for(Car c : carDataArray){
             if(c != null && c.id == idCriterion){
@@ -131,7 +135,10 @@ public class AdminInterface extends Interface {
         }
         return null;
     }
-
+/**
+ * Displays all users whose name or username contains the search text.
+ * @return true if any matches were found
+ */
     public boolean searchUserByString(String criterion){
         boolean found = false;
         for(User u : userDataArray){
@@ -142,7 +149,9 @@ public class AdminInterface extends Interface {
         }
         return found;
     }
-
+/**
+ * Menu to add a new Customer or Admin.
+ */
     public void addUserHandler(){
         String menu =
         """
@@ -164,7 +173,9 @@ public class AdminInterface extends Interface {
                 break; //returns
         }
     }
-
+/**
+ * Collects information and creates a new Customer.
+ */
     public void addCustomerHandler(){
         String firstNameIn;
         String lastNameIn;
@@ -215,7 +226,9 @@ public class AdminInterface extends Interface {
 
         System.out.println("New customer "+usernameIn+" registered!");
     }
-
+/**
+ * Collects information and creates a new Admin.
+ */
     public void addAdminHandler(){
         String firstNameIn;
         String lastNameIn;
@@ -246,8 +259,7 @@ public class AdminInterface extends Interface {
 
     }
 /**
- * Prompts for a user ID and returns the matching User for modification.
- * @return the User to modify, or null if not found
+ * Asks for a user ID and returns that User for editing or deletion.
  */
     public User modifyUserHandler(){
         int idCriterion;
@@ -269,7 +281,9 @@ public class AdminInterface extends Interface {
         
         return result;
     }
-
+/**
+ * Asks for a car ID and returns that Car for editing or deletion.
+ */
     public Car modifyCarHandler(){
         int idCriterion;
         Car result;
@@ -290,7 +304,9 @@ public class AdminInterface extends Interface {
         
         return result;
     }
-
+/**
+ * Updates first name, last name, username, or password of a user.
+ */
     public void update(User user){
         String menu = 
         """
@@ -338,7 +354,9 @@ public class AdminInterface extends Interface {
             System.out.println(user.getUsername()+" Updated!");
         }
     }
-    
+    /**
+ * Updates price or stock quantity of a car.
+ */
     public void update(Car car){
             double tempPrice;
             int tempAvailable;
@@ -380,7 +398,9 @@ public class AdminInterface extends Interface {
                 
             }
         }
-
+/**
+ * Confirms and deletes a user.
+ */
     public void deletionHandler(User user){
         System.out.println("Confirm deletion of user "+user.getUsername()+"?");
         String menu =
@@ -399,7 +419,9 @@ public class AdminInterface extends Interface {
 
         }
     }
-
+/**
+ * Confirms and deletes a car.
+ */
     public void deletionHandler(Car car){
         System.out.println("Confirm deletion of car "+car.getModel()+"?");
         String menu =
@@ -418,7 +440,9 @@ public class AdminInterface extends Interface {
 
         }
     }
-
+/**
+ * Removes a user from the array.
+ */
     public void delete(User user){
         for (int x = 0; x < userDataArray.length; x++){
             if (userDataArray[x]==user){
@@ -427,7 +451,9 @@ public class AdminInterface extends Interface {
             }
         }
     }
-
+/**
+ * Removes a car from the array.
+ */
     public void delete(Car car){
         for (int x = 0; x < carDataArray.length; x++){
             if (carDataArray[x]==car){
@@ -436,7 +462,9 @@ public class AdminInterface extends Interface {
             }
         }
     }
-
+/**
+ * Collects all car fields and adds a new car of the chosen type.
+ */
     public void addCarHandler(){
         String typeIn = "Placeholder";
         String modelIn;
