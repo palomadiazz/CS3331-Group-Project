@@ -182,7 +182,9 @@ public class RunShop {
 
         return carDataArray;
     }
-
+/**
+ * Attempts to load users from a possibly scrambled CSV format.
+ */
     public static User[] unscrambleUsers(File file){
         String[] parts;
         int count = 0;
@@ -240,7 +242,9 @@ public class RunShop {
 
     return userDataArray;
     }
-
+/**
+ * Attempts to load cars from a possibly scrambled CSV format.
+ */
     public static Car[] unscrambleCars(File file){
         String[] parts;
         int count = 0;
