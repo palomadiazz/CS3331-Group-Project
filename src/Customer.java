@@ -1,3 +1,6 @@
+/**
+ * Represents a customer account.
+ */
 public class Customer extends User{
     private double moneyAvailable;
     private boolean membership;
