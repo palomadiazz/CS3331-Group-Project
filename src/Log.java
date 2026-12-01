@@ -14,7 +14,7 @@ public class Log {
     public Log(File file){
         this.log = file;
     }
-
+/** @return the current date and time formatted for the log */
     public String getDate(){
         LocalDateTime date = LocalDateTime.now();  
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");  
