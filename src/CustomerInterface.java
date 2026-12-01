@@ -1,6 +1,8 @@
 import java.io.File;
 import java.util.Scanner;
-
+/**
+ * Customer menu controller.
+ */
 public class CustomerInterface extends Interface {
 
     public CustomerInterface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, Customer user, File userDataCsv, File carDataCsv) {
@@ -46,7 +48,7 @@ public class CustomerInterface extends Interface {
         }
     }
 /**
- * Allows the customer to manage their profile (view, change username/password, add money).
+ * Lets the customer view or edit their profile.
  */
     public void manageProfile(){
         String menu = 
@@ -91,7 +93,9 @@ public class CustomerInterface extends Interface {
         }
 
     }
-
+/**
+ * Changes the customer’s username after checking for duplicates.
+ */
     public void usernameChange(){
         String newUsername; 
 
@@ -111,7 +115,7 @@ public class CustomerInterface extends Interface {
         System.out.println("Username updated!");
     }
 /**
- * Displays all cars or filters them by ID, type, condition, or price.
+ * Shows all cars or opens the filter menu.
  */
     public void browseCars(){
         String menu = 
@@ -131,7 +135,9 @@ public class CustomerInterface extends Interface {
                 break;
         }
     }
-
+/**
+ * Filters cars by ID, type, condition, or price range.
+ */
     public void filterCars(){
         String menu = 
         """
@@ -202,7 +208,7 @@ public class CustomerInterface extends Interface {
     }
 
 /**
- * Processes a car purchase, applies discount via Invoice, checks funds, and updates inventory.
+ * Purchases a car, applies discount, checks funds, and creates an invoice.
  */
     public void purchaseCar(){
         System.out.print("Enter car ID to purchase: ");
@@ -252,7 +258,7 @@ public class CustomerInterface extends Interface {
     }
     
 /**
- * Displays all invoices belonging to the logged-in customer.
+ * Shows every invoice belonging to the logged-in customer.
  */
     public void viewInvoices(){
     boolean found = false;
@@ -270,7 +276,7 @@ public class CustomerInterface extends Interface {
 }
 
 /**
- * Allows the customer to return a purchased car and receive a refund.
+ * Returns a previously purchased car and issues a refund.
  */
 public void returnCar() {
     System.out.print("Enter the car ID you want to return: ");
