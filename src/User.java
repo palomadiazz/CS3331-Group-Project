@@ -1,3 +1,6 @@
+/**
+ * Base class for all users (customers and admins).
+ */
 public class User extends Person{
 
     protected int id;
