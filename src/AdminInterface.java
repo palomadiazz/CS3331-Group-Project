@@ -74,12 +74,18 @@ public class AdminInterface extends Interface {
             saveCars();
         }
     }
+/**
+ * Displays all users in the system.
+ */
 
     public void displayUsers(){
         for (User u : userDataArray){
             if (u != null) u.displayProfile();
         }
     }
+/**
+ * Handles searching for a user by ID or by name/username.
+ */
 
     public void searchUsersHandler(){
         String criterion;
@@ -239,7 +245,10 @@ public class AdminInterface extends Interface {
 
 
     }
-
+/**
+ * Prompts for a user ID and returns the matching User for modification.
+ * @return the User to modify, or null if not found
+ */
     public User modifyUserHandler(){
         int idCriterion;
         User result;
@@ -529,9 +538,8 @@ public class AdminInterface extends Interface {
         System.out.println("New car "+modelIn+" added!");
     }
 /**
-* Calculates and displays total cars sold and revenue.
-* either by car ID or by car type, excluding returned invoices.
-*/
+ * Calculates and displays revenue by car ID or car type.
+ */
     public void getRevenue(){
         System.out.println("\n[][][] GET REVENUE [][][]");
         System.out.println("[1] Search by Car ID");
