@@ -8,7 +8,7 @@ public class RunShop {
         File carDataCsv = new File("car_data.csv");
         Scanner inputReader = new Scanner(System.in);
         User[] userDataArray = unscrambleUsers(userDataCsv);
-        Car[] carDataArray = loadCars(carDataCsv);
+        Car[] carDataArray = unscrambleCars(carDataCsv);
         File logFile = new File("log.txt");
         Log log = new Log(logFile);
 
