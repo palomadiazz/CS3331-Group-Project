@@ -15,6 +15,6 @@ public class Admin extends User{
         System.out.println("Name: " + firstName + " " + lastName);
         System.out.println("Username: " + username);
         System.out.println("Password: " + password);
-        System.out.println("User Type: Admin");
+        System.out.println("User Type: Admin\n");
     }
 }

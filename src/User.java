@@ -54,6 +54,6 @@ public class User extends Person{
         System.out.println("Name: " + firstName + " " + lastName);
         System.out.println("Username: " + username);
         System.out.println("Password: " + password);
-        System.out.println("User Type: User");
+        System.out.println("User Type: User\n");
     }
 }
