@@ -1,3 +1,7 @@
+
+/**
+ * Base class containing first and last name.
+ */
 public class Person{
 
     protected String firstName;
