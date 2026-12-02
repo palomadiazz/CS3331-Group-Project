@@ -44,10 +44,10 @@ public class RunShop {
         currentUser = login.supermenu();
         while (currentUser != null) { 
             if (currentUser.getType().equals("Customer")){
-                currentCustomerInterface = new CustomerInterface(inputReader, userDataArray, carDataArray, (Customer) currentUser, userDataCsv, carDataCsv);
+                currentCustomerInterface = new CustomerInterface(inputReader, userDataArray, carDataArray, (Customer) currentUser, userDataCsv, carDataCsv, log);
                 currentCustomerInterface.supermenu();
             } else if (currentUser.getType().equals("Admin")){
-                currentAdminInterface = new AdminInterface(inputReader, userDataArray, carDataArray, (Admin) currentUser, userDataCsv, carDataCsv);
+                currentAdminInterface = new AdminInterface(inputReader, userDataArray, carDataArray, (Admin) currentUser, userDataCsv, carDataCsv, log);
                 currentAdminInterface.supermenu();
             }
             currentUser = login.supermenu();
