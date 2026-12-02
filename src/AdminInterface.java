@@ -38,6 +38,7 @@ public class AdminInterface extends Interface {
             switch (optionHandler(menu, 11)) {
                 case 1:
                     displayUsers();
+                    log.writeToLog("Admin " + user.getUsername() + " displayed all users.");
                     break;
                 case 2:
                     searchUsersHandler();
@@ -95,6 +96,8 @@ public class AdminInterface extends Interface {
         
         System.out.print("Enter search criteria: ");
         criterion = inputReader.nextLine();
+
+        log.writeToLog("Admin " + user.getUsername() + " searched for User " + criterion + ".");
 
         try{
             int idCriterion;
@@ -228,6 +231,7 @@ public class AdminInterface extends Interface {
         addCustomer(firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableDouble, membershipBool);
 
         System.out.println("New customer "+usernameIn+" registered!");
+        log.writeToLog("Admin " + user.getUsername() + " added User " + usernameIn + ".");
     }
 /**
  * Collects information and creates a new Admin.
@@ -258,6 +262,7 @@ public class AdminInterface extends Interface {
         addAdmin(firstNameIn, lastNameIn, usernameIn, passwordIn);
 
         System.out.println("New admin "+usernameIn+" registered!");
+        log.writeToLog("Admin " + user.getUsername() + " added Admin " + usernameIn + ".");
 
 
     }
@@ -310,7 +315,7 @@ public class AdminInterface extends Interface {
 /**
  * Updates first name, last name, username, or password of a user.
  */
-    public void update(User user){
+    public void update(User toUpdate){
         String menu = 
         """
         UPDATE USER
@@ -323,15 +328,18 @@ public class AdminInterface extends Interface {
         """;
 
         while (true){
-            user.displayProfile();
+            toUpdate.displayProfile();
+            String change = "profile";
             switch (optionHandler(menu, 5)) {
                 case 1:
                     System.out.print("Enter new first name: ");
-                    user.setFirstName(inputReader.nextLine());
+                    toUpdate.setFirstName(inputReader.nextLine());
+                    change = "first name";
                     break;
                 case 2:
                     System.out.print("Enter new last name: ");
-                    user.setLastName(inputReader.nextLine());
+                    toUpdate.setLastName(inputReader.nextLine());
+                    change = "last name";
                     break;
                 case 3:
                      String usernameIn;
@@ -345,16 +353,19 @@ public class AdminInterface extends Interface {
                         usernameIn = inputReader.nextLine();
                     }
 
-                    user.setUsername(usernameIn);
+                    toUpdate.setUsername(usernameIn);
+                    change = "username";
                     break;
                 case 4:
                     System.out.print("Enter new password: ");
-                    user.setPassword(inputReader.nextLine());
+                    toUpdate.setPassword(inputReader.nextLine());
+                    change = "password";
                     break;
                 case 5:
                     return;
             }
-            System.out.println(user.getUsername()+" Updated!");
+            log.writeToLog("Admin " + user.getUsername() + " updated User " + toUpdate.getUsername() + "'s "+change+".");
+            System.out.println(toUpdate.getUsername()+" Updated!");
         }
     }
     /**
@@ -398,14 +409,15 @@ public class AdminInterface extends Interface {
                     case 3:
                         return;
                 }
+                log.writeToLog("Admin " + user.getUsername() + " updated Car " + car.getId() + ".");
                 
             }
         }
 /**
  * Confirms and deletes a user.
  */
-    public void deletionHandler(User user){
-        System.out.println("Confirm deletion of user "+user.getUsername()+"?");
+    public void deletionHandler(User toDelete){
+        System.out.println("Confirm deletion of user "+toDelete.getUsername()+"?");
         String menu =
         """
         [1]  ---------------------- Confirm
@@ -413,7 +425,8 @@ public class AdminInterface extends Interface {
         """;
         switch (optionHandler(menu, 2)) {
             case 1:
-                delete(user);
+                log.writeToLog("Admin "+user.getUsername()+" deleted User "+toDelete.getUsername()+".");
+                delete(toDelete);
                 System.out.println("User deleted successfully.");
                 break;
             case 2:
@@ -434,6 +447,7 @@ public class AdminInterface extends Interface {
         """;
         switch (optionHandler(menu, 2)) {
             case 1:
+                log.writeToLog("Admin "+user.getUsername()+" deleted Car "+car.getId()+".");
                 delete(car);
                 System.out.println("Car deleted successfully.");
                 break;
@@ -588,6 +602,7 @@ public class AdminInterface extends Interface {
         addCar(typeIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
 
         System.out.println("New car "+modelIn+" added!");
+        log.writeToLog("Admin " + user.getUsername() + " added Car " + modelIn + ".");
     }
 /**
  * Calculates and displays revenue by car ID or car type.
@@ -645,6 +660,8 @@ public class AdminInterface extends Interface {
         System.out.println("\n[][][] REVENUE REPORT [][][]");
         System.out.println("Cars Sold: " + totalSold);
         System.out.printf("Total Revenue: $%.2f%n", totalRevenue);
+
+        log.writeToLog("Admin " + user.getUsername() + " checked revenue.");
     }
 /**
  * Adds a new Customer to the user array.

@@ -45,6 +45,7 @@ public class CustomerInterface extends Interface {
                     returnCar();
                     break;
                 case 6:
+                    log.writeToLog("Customer " + user.getUsername() + " logged out.");
                     System.out.println("Thank you for choosing Miner Car Dealership!");
                     return;
             }
@@ -65,11 +66,14 @@ public class CustomerInterface extends Interface {
             """;
         while (true) { 
             switch (optionHandler(menu, 5)) {
+                
                 case 1:
                     ((Customer) this.user).displayProfile();
+                    log.writeToLog("Customer " + user.getUsername() + " viewed their profile.");
                     break;
                 case 2:
                     usernameChange();
+                    log.writeToLog("Customer " + user.getUsername() + " updated their username.");
                     break;
                 case 3:
                     String newPassword;
@@ -77,6 +81,7 @@ public class CustomerInterface extends Interface {
                     newPassword = inputReader.nextLine();
                     this.user.setPassword(newPassword);
                     System.out.println("Password updated!");
+                    log.writeToLog("Customer " + user.getUsername() + " updated their password.");
                     break;
                 case 4:
                     double amount;
@@ -85,14 +90,17 @@ public class CustomerInterface extends Interface {
                         amount = Double.parseDouble(inputReader.nextLine());
                         ((Customer) this.user).setMoneyAvailable(((Customer) this.user).getMoneyAvailable() + amount);
                         System.out.println("Money added successfully!");
+                        log.writeToLog("Customer " + user.getUsername() + " added "+amount+" to their balance.");
                     }catch(NumberFormatException e){
                             System.out.println("Please enter a valid amount.");
                     }
+                    
                     break;
                 case 5:  
                     return;
             }
             saveUsers();
+            
         }
 
     }
@@ -132,6 +140,7 @@ public class CustomerInterface extends Interface {
         switch(optionHandler(menu, 2)){
             case 1:
                 displayCars();
+                log.writeToLog("Customer " + user.getUsername() + " viewed all cars.");
                 break;
             case 2:
                 filterCars();
@@ -174,6 +183,7 @@ public class CustomerInterface extends Interface {
                 } else {
                     System.out.println("Car not found.");
                 }
+                log.writeToLog("Customer " + user.getUsername() + " searched for Car "+criterion+".");
 
                 break;
             case 2:
@@ -206,6 +216,8 @@ public class CustomerInterface extends Interface {
                 if (!found) {
                     System.out.println("Car not found.");
                 }
+
+                log.writeToLog("Customer " + user.getUsername() + " searched for cars of price"+priceCriterion+".");
                 break;
         }
     }
@@ -257,6 +269,7 @@ public class CustomerInterface extends Interface {
         saveUsers();
         saveCars();
         System.out.println("\nCar purchased successfully");
+        log.writeToLog("Customer " + user.getUsername() + " purchased Car "+input+".");
         invoice.displayInvoice();
     }
     
@@ -276,6 +289,8 @@ public class CustomerInterface extends Interface {
     if(!found){
         System.out.println("You do not have any invoices yet.");
     }
+
+    log.writeToLog("Customer " + user.getUsername() + " viewed their invoices.");
 }
 
 /**
@@ -325,6 +340,7 @@ public void returnCar() {
     System.out.println("\nCar returned successfully!");
     System.out.printf("Refund: $%.2f%n", foundInvoice.getFinalPrice());
     System.out.printf("New balance: $%.2f%n", customer.getMoneyAvailable());
+    log.writeToLog("Customer " + user.getUsername() + " returned Car "+input+".");
 }
 
 
@@ -354,8 +370,10 @@ public void returnCar() {
                 break;
             case 4:
                 typeIn = "SUV";
+                
                 break;
         }
+        log.writeToLog("Customer " + user.getUsername() + " searched for "+typeIn+"s.");
         if (!printCarByType(typeIn)){
             System.out.println("Car not found.");
         }
@@ -380,6 +398,7 @@ public void returnCar() {
                 conditionIn = "Used";
                 break;
         }
+        log.writeToLog("Customer " + user.getUsername() + " searched for "+conditionIn+" Cars.");
         if(!printCarByCondition(conditionIn)){
             System.out.println("Car not found.");
         }
