@@ -107,8 +107,14 @@ public abstract class Interface {
         try (FileWriter writer = new FileWriter("car_data.csv")) {
             // header
         writer.write("ID,Car Type,Model,Condition,Color,Capacity,Mileage,Fuel Type,Transmission,VIN,Price,Cars Available,Has Turbo,Year\n");
-            for (Car c : this.carDataArray) {
+        String turbo;    
+        for (Car c : this.carDataArray) {
             if (c == null) continue;
+                if (c.getTurbo()) {
+                    turbo = "Yes";
+                } else {
+                    turbo = "No";
+                }
                 writer.write(c.getId() + "," +
                 c.getCarType() + "," +
                 c.getModel() + "," +
@@ -121,8 +127,8 @@ public abstract class Interface {
                 c.getVIN() + "," +
                 c.getPrice() + "," +
                 c.getCarsAvailable() + "," +
-                c.getTurbo() + "," +
-                c. getYear() + "\n");
+                turbo + "," +
+                c.getYear() + "\n");
             }
         } catch (IOException e) {
             System.out.println("Failed to save cars: " + e.getMessage());
