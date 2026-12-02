@@ -39,7 +39,7 @@ public class RunShop {
         }
 
 
-        Login login = new Login(inputReader, userDataArray, carDataArray);
+        Login login = new Login(inputReader, userDataArray, carDataArray, log);
 
         currentUser = login.supermenu();
         while (currentUser != null) { 
