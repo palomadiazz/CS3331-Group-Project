@@ -121,9 +121,7 @@ public class RunShop {
 
     return userDataArray;
     }
-/**
- * Loads cars from CSV.
- */
+/*
     public static Car[] loadCars(File file){
         String[] parts;
         int count = 0;
@@ -182,7 +180,8 @@ public class RunShop {
 
         return carDataArray;
     }
-/**
+*/
+    /**
  * Attempts to load users from a possibly scrambled CSV format.
  */
     public static User[] unscrambleUsers(File file){
@@ -282,19 +281,19 @@ public class RunShop {
 
                     switch (carType) {
                         case "Sedan":
-                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         case "SUV":
-                        carDataArray[count] = new SUV(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new SUV(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         case "Pickup":
-                        carDataArray[count] = new Pickup(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Pickup(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         case "Hatchback":
-                        carDataArray[count] = new Hatchback(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Hatchback(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         default:
-                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                     }
                     count++;
