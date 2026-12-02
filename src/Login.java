@@ -8,10 +8,12 @@ import java.util.Scanner;
 public class Login {
     private Scanner inputReader;
     private User[] userDataArray;
+    private Log log;
 
-    public Login(Scanner inputReader, User[] userDataArray, Car[] carDataArray){
+    public Login(Scanner inputReader, User[] userDataArray, Car[] carDataArray, Log log){
         this.inputReader = inputReader;
         this.userDataArray = userDataArray;
+        this.log = log;
     }
 /**
  * Shows the main menu and returns the logged-in user (or null on exit).
@@ -57,6 +59,7 @@ public class Login {
         for (User u : userDataArray) {
             if (u != null && u.getUsername().equals(username) && u.checkPassword(password)) {
                 System.out.println("\nWelcome, "+username+"!");
+                log.writeToLog(u.getType()+" "+ username + " logged in.");
                 return u;
             }
         }
@@ -115,6 +118,7 @@ public class Login {
         addCustomer(firstNameIn, lastNameIn, usernameIn, passwordIn, moneyAvailableDouble, membershipBool);
 
         System.out.println("New customer "+usernameIn+" registered!");
+        log.writeToLog("New Customer "+usernameIn+" registered.");
 
     };
 /**
