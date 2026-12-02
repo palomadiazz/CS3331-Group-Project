@@ -12,8 +12,20 @@ public class RunShop {
         File userDataCsv = new File("user_data.csv");
         File carDataCsv = new File("car_data.csv");
         Scanner inputReader = new Scanner(System.in);
-        User[] userDataArray = unscrambleUsers(userDataCsv);
-        Car[] carDataArray = unscrambleCars(carDataCsv);
+        User[] userDataArray;
+        Car[] carDataArray;
+
+        if (checkUserInOrder(userDataCsv)) {
+            userDataArray = loadUsers(userDataCsv);
+        }else{
+            userDataArray = unscrambleUsers(userDataCsv);
+        }
+        if (checkCarInOrder(carDataCsv)) {
+            carDataArray = loadCars(carDataCsv);
+        }else{
+            carDataArray = unscrambleCars(carDataCsv);
+        }
+        
         File logFile = new File("log.txt");
         Log log = new Log(logFile);
 
@@ -62,6 +74,30 @@ public class RunShop {
         }
     }
 /**
+ * Checks if the given user CSV is in order.
+ */
+    public static boolean checkUserInOrder(File file){
+        try (Scanner fileReader = new Scanner(file)) {
+            if (fileReader.hasNextLine()){
+                return fileReader.nextLine().equals("ID,First Name,Last Name,Money Available,Cars Purchased,MinerCars Membership,Username,Password,User Type");
+            }
+        } catch (FileNotFoundException e){
+        }
+        return false;
+    }
+/**
+ * Checks if the given car CSV is in order.
+ */
+    public static boolean checkCarInOrder(File file){
+        try (Scanner fileReader = new Scanner(file)) {
+            if (fileReader.hasNextLine()){
+                return fileReader.nextLine().equals("ID,Car Type,Model,Condition,Color,Capacity,Mileage,Fuel Type,Transmission,VIN,Price,Cars Available,Has Turbo,Year");
+            }
+        } catch (FileNotFoundException e){
+        }
+        return false;
+    }
+    /**
  * Loads users from CSV.
  */
     public static User[] loadUsers(File file){
