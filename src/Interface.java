@@ -1,8 +1,8 @@
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * Abstract base class for all role-based menus.
@@ -106,7 +106,7 @@ public abstract class Interface {
     public void saveCars(){
         try (FileWriter writer = new FileWriter("car_data.csv")) {
             // header
-        writer.write("ID,Car Type,Model,Condition,Color,Capacity,Mileage,Fuel Type,Transmission,VIN,Price,Cars Available\n");
+        writer.write("ID,Car Type,Model,Condition,Color,Capacity,Mileage,Fuel Type,Transmission,VIN,Price,Cars Available,Has Turbo,Year\n");
             for (Car c : this.carDataArray) {
             if (c == null) continue;
                 writer.write(c.getId() + "," +
@@ -120,7 +120,9 @@ public abstract class Interface {
                 c.getTransmission() + "," +
                 c.getVIN() + "," +
                 c.getPrice() + "," +
-                c.getCarsAvailable() + "\n");
+                c.getCarsAvailable() + "," +
+                c.getTurbo() + "," +
+                c. getYear() + "\n");
             }
         } catch (IOException e) {
             System.out.println("Failed to save cars: " + e.getMessage());
