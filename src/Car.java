@@ -15,21 +15,6 @@ public abstract class Car implements CarType{
     protected int carsAvailable;
     protected boolean hasTurbo;
     protected int year;
-
-/** 
-Details a car with the given specifications:
-The car's ID,
-The name of the model the car is,
-What the car's condition is,
-What color the car is,
-The seating capacity for the car,
-The current mileage the car has,
-What type of fuel the car takes,
-The car's transmission type,
-The car's identification number (VIN),
-The price of the car,
-And the number of units or cars in stock.
-*/
     
     public Car(int id, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable, boolean hasTurbo, int year){
         this.id = id;
@@ -114,7 +99,18 @@ And the number of units or cars in stock.
     public abstract String getCarType();
 
 /** 
-Records a timestamped message to the log files, which pushes the message into the log.
+Details a car with the given specifications:
+The car's ID,
+The name of the model the car is,
+What the car's condition is,
+What color the car is,
+The seating capacity for the car,
+The current mileage the car has,
+What type of fuel the car takes,
+The car's transmission type,
+The car's identification number (VIN),
+The price of the car,
+And the number of units or cars in stock.
 */
     
     public void displayCar() {
