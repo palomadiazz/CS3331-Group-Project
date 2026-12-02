@@ -121,7 +121,9 @@ public class RunShop {
 
     return userDataArray;
     }
-/*
+/**
+ * Loads cars from CSV.
+ */
     public static Car[] loadCars(File file){
         String[] parts;
         int count = 0;
@@ -135,7 +137,7 @@ public class RunShop {
                 String line = fileReader.nextLine().trim();
                 if (line.isEmpty()) continue;
                 parts = line.split(",");
-                if (parts.length < 12) continue; // malformed line
+                if (parts.length < 14) continue; // malformed line
 
                 try{
                     int idIn = Integer.parseInt(parts[0].trim());
@@ -150,23 +152,25 @@ public class RunShop {
                     String vinIn = parts[9].trim();
                     double priceIn = Double.parseDouble(parts[10].trim());
                     int carsAvailableIn = Integer.parseInt(parts[11].trim());
+                    boolean hasTurboIn = parts[12].trim().equals("Yes");
+                    int yearIn = Integer.parseInt(parts[13].trim());
 
 
                     switch (carType) {
                         case "Sedan":
-                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         case "SUV":
-                        carDataArray[count] = new SUV(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new SUV(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         case "Pickup":
-                        carDataArray[count] = new Pickup(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Pickup(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         case "Hatchback":
-                        carDataArray[count] = new Hatchback(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Hatchback(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                         default:
-                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+                        carDataArray[count] = new Sedan(idIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
                         break;
                     }
                     count++;
@@ -180,7 +184,7 @@ public class RunShop {
 
         return carDataArray;
     }
-*/
+
     /**
  * Attempts to load users from a possibly scrambled CSV format.
  */
