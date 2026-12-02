@@ -203,7 +203,9 @@ public class RunShop {
 
 
             parts = line.split(",");
-            if (parts.length < 9) continue; // malformed line
+            if (parts.length < 8){
+                continue; // malformed line
+            } 
 
 
             try{
@@ -219,7 +221,7 @@ public class RunShop {
                     carsPurchasedIn = Integer.parseInt(parts[4].trim());
                 }
                 boolean membershipIn = false;
-                if (!parts[8].trim().isEmpty()){
+                if (parts.length == 9 && !parts[8].trim().isEmpty()){
                     membershipIn = parts[5].trim().equalsIgnoreCase("TRUE");
                 }
                 String usernameIn = parts[7].trim();
@@ -230,6 +232,7 @@ public class RunShop {
                 } else {
                 userDataArray[count] = new Admin(idIn, firstNameIn, lastNameIn, usernameIn, passwordIn);
                 }
+                
                 count++;
             } catch (NumberFormatException e) {
                 System.out.println("Skipping bad user line: " + line);
