@@ -480,6 +480,8 @@ public class AdminInterface extends Interface {
         String vinIn;
         Double priceIn;
         int carsAvailableIn;
+        boolean hasTurboIn;
+        int yearIn;
 
         String stringTemp;
 
@@ -564,7 +566,26 @@ public class AdminInterface extends Interface {
             return;
         }
 
-        addCar(typeIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn);
+        System.out.print("\nDoes this car have turbo? (TRUE/FALSE) ");
+        stringTemp = inputReader.nextLine().toUpperCase();
+        while (!(stringTemp.equals("TRUE") || stringTemp.equals("FALSE"))) {
+            System.out.println("Please enter TRUE or FALSE!");
+            System.out.print("\nDoes this car have turbo? (TRUE/FALSE) ");
+            stringTemp = inputReader.nextLine().toUpperCase();
+        }
+
+        hasTurboIn = stringTemp.equals("TRUE");
+
+        System.out.print("\nEnter car year: ");
+        stringTemp = inputReader.nextLine();
+        try {
+            yearIn = Integer.parseInt(stringTemp);
+        } catch (NumberFormatException e) {
+            System.out.println("\nInput not recognized. Please try again!");
+            return;
+        }
+
+        addCar(typeIn, modelIn, conditionIn, colorIn, capacityIn, mileageIn, fuelTypeIn, transmissionIn, vinIn, priceIn, carsAvailableIn, hasTurboIn, yearIn);
 
         System.out.println("New car "+modelIn+" added!");
     }
@@ -663,23 +684,23 @@ public class AdminInterface extends Interface {
  /**
  * Adds a new car of the given type to the car array.
  */
-    public void addCar(String carType, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable){
+    public void addCar(String carType, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable, boolean hasTurbo, int year){
         Car[] newArray = new Car[carDataArray.length + 1];
 
         System.arraycopy(carDataArray, 0, newArray, 0, carDataArray.length);
 
         switch (carType) {
             case "Hatchback":
-                newArray[this.carDataArray.length] = new Hatchback(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                newArray[this.carDataArray.length] = new Hatchback(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable, hasTurbo, year);
                 break;
             case "Pickup":
-                newArray[this.carDataArray.length] = new Pickup(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                newArray[this.carDataArray.length] = new Pickup(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable, hasTurbo, year);
                 break;
             case "Sedan":
-                newArray[this.carDataArray.length] = new Sedan(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                newArray[this.carDataArray.length] = new Sedan(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable, hasTurbo, year);
                 break;
             case "SUV":
-                newArray[this.carDataArray.length] = new SUV(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable);
+                newArray[this.carDataArray.length] = new SUV(this.carDataArray.length + 1, model, condition, color, capacity, mileage, fuelType, transmission, vin, price, carsAvailable, hasTurbo, year);
                 break;
         }
 
