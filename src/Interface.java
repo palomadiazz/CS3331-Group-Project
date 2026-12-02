@@ -16,15 +16,17 @@ public abstract class Interface {
     protected File userDataCsv;
     protected File carDataCsv;
     protected static ArrayList<Invoice> invoices = new ArrayList<>();
+    protected Log log;
 
 
-    public Interface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, User user, File userDataCsv, File carDataCsv){
+    public Interface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, User user, File userDataCsv, File carDataCsv, Log log){
         this.inputReader = inputReader;
         this.userDataArray = userDataArray;
         this.carDataArray = carDataArray;
         this.user = user;
         this.userDataCsv = userDataCsv;
         this.carDataCsv = carDataCsv;
+        this.log = log;
     }
 /**
  * Abstract method that each concrete interface must implement to show its menu.

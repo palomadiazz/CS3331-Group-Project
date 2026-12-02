@@ -5,8 +5,8 @@ import java.util.Scanner;
  */
 public class CustomerInterface extends Interface {
 
-    public CustomerInterface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, Customer user, File userDataCsv, File carDataCsv) {
-        super(inputReader, userDataArray, carDataArray, user, userDataCsv, carDataCsv);
+    public CustomerInterface(Scanner inputReader, User[] userDataArray, Car[] carDataArray, Customer user, File userDataCsv, File carDataCsv, Log log) {
+        super(inputReader, userDataArray, carDataArray, user, userDataCsv, carDataCsv, log);
     }
 
     @Override
