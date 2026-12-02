@@ -38,7 +38,7 @@ public class AdminInterface extends Interface {
             switch (optionHandler(menu, 11)) {
                 case 1:
                     displayUsers();
-                    log.writeToLog("Admin " + user.getUsername() + " displayed all users.");
+                    log.writeToLog("Admin " + user.getUsername() + " viewed all users.");
                     break;
                 case 2:
                     searchUsersHandler();
@@ -56,6 +56,7 @@ public class AdminInterface extends Interface {
                     break;
                 case 6:
                     displayCars();
+                    log.writeToLog("Admin " + user.getUsername() + " viewed all cars.");
                     break;
                 case 7:
                     addCarHandler();
@@ -72,6 +73,7 @@ public class AdminInterface extends Interface {
                     getRevenue();
                     break;
                 case 11:
+                    log.writeToLog("Admin " + user.getUsername() + " logged out.");
                     System.out.println("Thank you for choosing Miner Car Dealership!");
                     return;
             }
