@@ -13,6 +13,8 @@ public abstract class Car implements CarType{
     protected String vin;
     protected double price;
     protected int carsAvailable;
+    protected boolean hasTurbo;
+    protected int year;
 
 /** 
 Details a car with the given specifications:
@@ -29,7 +31,7 @@ The price of the car,
 And the number of units or cars in stock.
 */
     
-    public Car(int id, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable){
+    public Car(int id, String model, String condition, String color, int capacity, int mileage, String fuelType, String transmission, String vin, double price, int carsAvailable, boolean hasTurbo, int year){
         this.id = id;
         this.model = model;
         this.condition = condition;
@@ -41,6 +43,8 @@ And the number of units or cars in stock.
         this.vin = vin;
         this.price = price;
         this.carsAvailable = carsAvailable;
+        this.hasTurbo = hasTurbo;
+        this.year = year;
     }
 
     public int getId(){
@@ -75,9 +79,9 @@ And the number of units or cars in stock.
         this.carsAvailable = carsAvailable;
     }
 
-public String getColor() {
-    return color;
-}
+    public String getColor() {
+        return color;
+    }
 
     public int getCapacity() {
         return capacity;
@@ -95,6 +99,14 @@ public String getColor() {
         return vin;
     }
 
+    public boolean getTurbo(){
+        return hasTurbo;
+    }
+
+    public int getYear(){
+        return year;
+    }
+
     
     
     /** @return the car’s seating capacity */
@@ -110,6 +122,7 @@ Records a timestamped message to the log files, which pushes the message into th
         System.out.println("VIN:" + vin);
         System.out.println("Type: " + getCarType());
         System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
         System.out.println("Condition: " + condition);
         System.out.println("Color: " + color);
         System.out.println("Capacity: " + capacity);
@@ -117,6 +130,7 @@ Records a timestamped message to the log files, which pushes the message into th
         System.out.println("Fuel: " + fuelType);
         System.out.println("Transmission: " + transmission);
         System.out.println("Price: $" + price);
+        System.out.println("Has Turbo: " + hasTurbo);
         System.out.println("Available: " + carsAvailable + "\n ");
     }
 }
